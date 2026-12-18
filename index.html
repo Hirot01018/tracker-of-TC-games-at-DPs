@@ -237,6 +237,14 @@
             color: var(--accent-gold);
         }
 
+        .sync-badge.offline .sync-dot {
+            background: var(--color-lose);
+        }
+        .sync-badge.offline {
+            border-color: rgba(251, 113, 133, 0.45);
+            color: var(--color-lose);
+        }
+
         @keyframes pulseDot {
             0%, 100% { opacity: 1; transform: scale(1); }
             50% { opacity: 0.4; transform: scale(0.8); }
@@ -1082,6 +1090,115 @@
         .badge-win { background: var(--color-win-bg); color: var(--color-win); border: 1px solid rgba(52, 211, 153, 0.4); }
         .badge-lose { background: var(--color-lose-bg); color: var(--color-lose); border: 1px solid rgba(251, 113, 133, 0.4); }
         .badge-turn { background: var(--bg-elevated); color: var(--text-secondary); }
+        .badge-player {
+            background: rgba(167, 139, 250, 0.16);
+            color: #c4b5fd;
+            border: 1px solid rgba(167, 139, 250, 0.35);
+        }
+        .badge-player.is-me {
+            background: var(--accent-cyan-bg);
+            color: var(--accent-cyan);
+            border: 1px solid rgba(56, 189, 248, 0.4);
+        }
+
+        /* Player Switcher & Filter Chips */
+        .player-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 10px 14px;
+            margin-bottom: 12px;
+        }
+
+        .player-bar-info {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-width: 0;
+            font-size: 0.84rem;
+        }
+
+        .player-name-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 3px 10px;
+            border-radius: 999px;
+            background: var(--accent-cyan-bg);
+            border: 1px solid rgba(56, 189, 248, 0.45);
+            color: var(--accent-cyan);
+            font-weight: 800;
+            max-width: 180px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .player-filter-section {
+            margin-bottom: 12px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .player-filter-label {
+            font-size: 0.74rem;
+            font-weight: 800;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .player-filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+        }
+
+        .player-filter-chip {
+            padding: 7px 13px;
+            border-radius: 999px;
+            background: var(--bg-input);
+            border: 1.5px solid var(--border-color);
+            font-size: 0.8rem;
+            font-weight: 800;
+            color: var(--text-secondary);
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .player-filter-chip:hover {
+            border-color: var(--border-light);
+            color: var(--text-primary);
+        }
+
+        .player-filter-chip.active {
+            background: var(--accent-gold);
+            border-color: var(--accent-gold);
+            color: var(--bg-main);
+            box-shadow: 0 0 12px rgba(251, 191, 36, 0.3);
+        }
+
+        .player-filter-chip.active.is-me {
+            background: var(--accent-cyan);
+            border-color: var(--accent-cyan);
+            color: var(--bg-main);
+            box-shadow: 0 0 12px rgba(56, 189, 248, 0.35);
+        }
+
+        .player-filter-chip.active.is-friend {
+            background: #a78bfa;
+            border-color: #a78bfa;
+            color: var(--bg-main);
+            box-shadow: 0 0 12px rgba(167, 139, 250, 0.35);
+        }
 
         .history-matchup {
             font-size: 0.95rem;
@@ -1122,6 +1239,9 @@
             pointer-events: none;
             transition: opacity 0.25s, transform 0.25s;
             white-space: nowrap;
+            max-width: 92vw;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
         .toast.show {
@@ -1210,11 +1330,12 @@
             border-radius: var(--radius-md);
             padding: 12px 14px;
             margin-bottom: 14px;
+            flex-wrap: wrap;
         }
 
         .sync-code-text {
             font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-            font-size: 1.15rem;
+            font-size: 1.1rem;
             font-weight: 900;
             letter-spacing: 0.08em;
             color: var(--accent-cyan);
@@ -1493,9 +1614,9 @@
             <!-- Right Actions: Sync Status & PWA Guide -->
             <div class="header-actions">
                 <button type="button" id="header-sample-btn" class="header-sample-btn hidden">サンプル30戦</button>
-                <button type="button" id="btn-open-sync" class="sync-badge local" title="スマホ・PC間クラウド同期設定">
+                <button type="button" id="btn-open-sync" class="sync-badge syncing" title="スマホ・PC間クラウド同期設定">
                     <span class="sync-dot"></span>
-                    <span id="sync-status-text">接続確認中...</span>
+                    <span id="sync-status-text">接続中...</span>
                 </button>
                 <button type="button" id="btn-open-pwa" class="pwa-guide-btn" title="ホーム画面に追加・アプリ化ガイド">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
@@ -1518,8 +1639,17 @@
             <div class="record-layout">
                 <!-- Left Column: Input Form -->
                 <div>
+                    <!-- Active Player Bar -->
+                    <div class="player-bar">
+                        <div class="player-bar-info">
+                            <span style="color: var(--text-secondary); font-weight: 700; white-space: nowrap;">記録者</span>
+                            <span id="current-player-display" class="player-name-pill">👤 自分</span>
+                        </div>
+                        <button type="button" id="btn-open-player" class="btn-sm" style="color: var(--accent-cyan); border-color: rgba(56, 189, 248, 0.4);">名前を変更 / 切替</button>
+                    </div>
+
                     <div class="mini-status-bar">
-                        <span style="color: var(--text-secondary); font-weight: 700;">通算戦績</span>
+                        <span id="mini-status-label" style="color: var(--text-secondary); font-weight: 700;">通算戦績（自分）</span>
                         <div style="display: flex; align-items: center; gap: 12px;">
                             <span id="mini-record" style="font-weight: 700;">0勝 0敗</span>
                             <span id="mini-winrate" style="font-weight: 900; color: var(--accent-cyan);">--%</span>
@@ -1589,11 +1719,11 @@
                             <input type="text" id="record-memo" class="input-text" style="width: 100%;" placeholder="例: トリガー2枚踏ませて逆転、先3キルなど">
                         </div>
 
-                        <button type="button" id="btn-save-record" class="submit-record-btn">記録する</button>
+                        <button type="button" id="btn-save-record" class="submit-record-btn">対戦を記録する</button>
                     </div>
                 </div>
 
-                <!-- Right Column: Recent History (Great for PC Dashboard) -->
+                <!-- Right Column: Recent History -->
                 <div class="card">
                     <div class="label-row" style="margin-bottom: 14px;">
                         <h2 class="section-title" style="margin-bottom: 0;">
@@ -1612,6 +1742,15 @@
              ========================================= -->
         <section id="view-stats" class="view-section">
             <div class="card">
+                <!-- Player Scope Switcher (All / Me / Friends) -->
+                <div class="player-filter-section">
+                    <div class="player-filter-label">
+                        <span>表示するプレイヤー（ルーム内）</span>
+                        <button type="button" id="btn-stats-change-player" class="btn-sm" style="font-size: 0.7rem; padding: 3px 8px;">自分の名前設定</button>
+                    </div>
+                    <div id="stats-player-filter-bar" class="player-filter-bar"></div>
+                </div>
+
                 <div class="filter-bar">
                     <select id="stats-filter-format" class="select-box" aria-label="フォーマット絞り込み">
                         <option value="ALL">すべて (ND+AD)</option>
@@ -1667,6 +1806,7 @@
                             <span class="section-bar"></span>
                             敵デッキ使用率（環境シェア）
                         </h2>
+                        <span id="meta-player-badge" class="scope-badge" style="background: var(--accent-gold-bg); border-color: rgba(251, 191, 36, 0.45); color: var(--accent-gold);">👥 全員（合算）</span>
                         <span id="meta-scope-badge" class="scope-badge hidden">選択中デッキでの遭遇率</span>
                     </div>
                     <button type="button" id="btn-reset-mydeck-filter" class="reset-scope-btn hidden">
@@ -1754,6 +1894,14 @@
              ========================================= -->
         <section id="view-history" class="view-section">
             <div class="card">
+                <!-- Player Scope Switcher for History -->
+                <div class="player-filter-section">
+                    <div class="player-filter-label">
+                        <span>記録者で絞り込み</span>
+                    </div>
+                    <div id="history-player-filter-bar" class="player-filter-bar"></div>
+                </div>
+
                 <div class="filter-bar">
                     <input type="text" id="history-search" class="input-text" style="flex: 2; min-width: 180px;" placeholder="デッキ名やメモで検索...">
                     <select id="history-filter-format" class="select-box" style="flex: 1; min-width: 120px;">
@@ -1775,7 +1923,7 @@
                     </div>
                     <div class="toolbar-group">
                         <button type="button" id="btn-reset-auth" class="tool-btn gold">🔒 ロック画面に戻す</button>
-                        <button type="button" id="btn-clear-all" class="tool-btn red">全データ消去</button>
+                        <button type="button" id="btn-clear-all" class="tool-btn red">全データ削除</button>
                     </div>
                 </div>
             </div>
@@ -1816,27 +1964,37 @@
                 <button type="button" class="btn-sm" data-close-modal="modal-sync">✕</button>
             </div>
             <p class="modal-desc">
-                同じ<strong>同期コード</strong>をスマホやPCで入力して接続すると、対戦記録やデッキリストがリアルタイムに自動共有されます。
+                同じ<strong>同期コード</strong>または<strong>共有リンク</strong>をスマホや友達の端末で開くと、対戦記録とデッキリストがリアルタイムに自動共有されます。
             </p>
 
             <div class="field-label" style="margin-bottom: 6px;">現在の同期コード</div>
             <div class="sync-code-box">
                 <span id="display-sync-code" class="sync-code-text">DP-XXXX-XXXX</span>
-                <button type="button" id="btn-copy-sync-code" class="btn-primary" style="padding: 7px 12px; font-size: 0.78rem;">コピー</button>
+                <div style="display: flex; gap: 6px;">
+                    <button type="button" id="btn-copy-sync-code" class="btn-primary" style="padding: 7px 10px; font-size: 0.76rem;">コードコピー</button>
+                    <button type="button" id="btn-copy-sync-link" class="btn-gold" style="padding: 7px 10px; font-size: 0.76rem;">リンクコピー</button>
+                </div>
             </div>
 
-            <div class="field-label" style="margin-bottom: 6px;">別の端末の同期コードに接続</div>
+            <div class="field-label" style="margin-bottom: 6px;">別の端末・友達の同期コードに接続</div>
             <form id="form-connect-sync" class="add-deck-row" style="margin-bottom: 14px;">
                 <input type="text" id="input-sync-code" class="input-text" placeholder="例: DP-ABCD-1234" style="text-transform: uppercase;" required>
                 <button type="submit" class="btn-gold">接続</button>
             </form>
 
-            <div style="border-top: 1px solid var(--border-color); padding-top: 14px; display: flex; flex-direction: column; gap: 8px;">
-                <div style="display: flex; align-items: center; justify-content: space-between; font-size: 0.78rem; color: var(--text-secondary);">
-                    <span>認証状態: <strong id="sync-auth-info" style="color: var(--text-primary);">確認中...</strong></span>
-                    <button type="button" id="btn-google-login" class="btn-sm" style="color: var(--accent-cyan);">Googleログイン</button>
+            <div style="border-top: 1px solid var(--border-color); padding-top: 14px; display: flex; flex-direction: column; gap: 10px;">
+                <div style="font-size: 0.78rem; color: var(--text-secondary); background: var(--bg-input); border: 1px solid var(--border-color); border-radius: 10px; padding: 10px 12px;">
+                    <div>接続ステータス: <strong id="sync-auth-info" style="color: var(--text-primary);">接続中...</strong></div>
+                    <div style="margin-top: 4px; display: flex; align-items: center; justify-content: space-between; gap: 8px;">
+                        <span>現在の記録者: <strong id="sync-player-info" style="color: var(--accent-cyan);">自分</strong></span>
+                        <button type="button" id="btn-sync-edit-player" class="btn-sm" style="padding: 3px 8px; font-size: 0.72rem;">変更</button>
+                    </div>
+                    <div id="sync-diag-msg" style="font-size: 0.72rem; color: var(--text-muted); margin-top: 4px;"></div>
                 </div>
-                <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 4px;">
+                <button type="button" id="btn-upload-local-to-room" class="btn-sm" style="width: 100%; padding: 9px; color: var(--accent-cyan); border-color: rgba(56, 189, 248, 0.4);">
+                    ↑ この端末のローカルデータを現在のルームにアップロード / 統合
+                </button>
+                <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 2px;">
                     <button type="button" id="btn-new-sync-code" class="btn-sm">新しい同期コードを発行</button>
                     <button type="button" class="btn-cancel" data-close-modal="modal-sync">閉じる</button>
                 </div>
@@ -1931,25 +2089,72 @@
         </div>
     </div>
 
+    <!-- Player Name Settings Modal -->
+    <div id="modal-player" class="modal-backdrop">
+        <div class="modal-box">
+            <div class="modal-title">
+                <span>プレイヤー名（記録者）の設定</span>
+                <button type="button" class="btn-sm" data-close-modal="modal-player">✕</button>
+            </div>
+            <p class="modal-desc">
+                自分の名前を設定すると、同じルームにいる友達とデータを分けて見られるようになります。<br>
+                <strong>スマホとPCで同じ名前</strong>にしておくと、両方の記録が「自分」として1つにまとまります。
+            </p>
+            <form id="form-set-player">
+                <div class="field-label" style="margin-bottom: 6px;">この端末のプレイヤー名</div>
+                <div class="add-deck-row" style="margin-bottom: 14px;">
+                    <input type="text" id="input-player-name" class="input-text" placeholder="例: ひろと / 友達A" maxlength="20" required>
+                    <button type="submit" class="btn-primary">保存</button>
+                </div>
+            </form>
+
+            <div id="room-players-picker-wrap" class="hidden" style="margin-bottom: 14px;">
+                <div class="field-label" style="margin-bottom: 8px;">ルーム内の登録済みプレイヤーから選ぶ</div>
+                <div id="room-players-picker" class="chip-container"></div>
+            </div>
+
+            <div id="unassigned-records-box" class="hidden" style="border-top: 1px solid var(--border-color); padding-top: 12px; margin-bottom: 10px;">
+                <p id="unassigned-records-text" style="font-size: 0.78rem; color: var(--text-secondary); margin-bottom: 8px;"></p>
+                <button type="button" id="btn-claim-unassigned" class="btn-sm" style="width: 100%; padding: 8px; color: var(--accent-gold); border-color: rgba(251, 191, 36, 0.45);">
+                    記録者が未設定の過去データを現在の名前にまとめる
+                </button>
+            </div>
+
+            <div class="modal-actions">
+                <button type="button" class="btn-cancel" data-close-modal="modal-player">閉じる</button>
+            </div>
+        </div>
+    </div>
+
     <!-- =========================================
-         Main Application Script (ES Module + Firebase)
+         Main Application Script (ES Module + Firebase v10)
          ========================================= -->
     <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
         import {
             getAuth,
             signInAnonymously,
-            signInWithCustomToken,
-            GoogleAuthProvider,
-            signInWithPopup,
             onAuthStateChanged
-        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
         import {
             getFirestore,
             doc,
+            collection,
             setDoc,
-            onSnapshot
-        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+            deleteDoc,
+            onSnapshot,
+            writeBatch
+        } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+        // Production Firebase Configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyAz5hzH8r43zrDLn4_hJXVVgmTYaJeNddg",
+            authDomain: "duepre-tracker.firebaseapp.com",
+            projectId: "duepre-tracker",
+            storageBucket: "duepre-tracker.firebasestorage.app",
+            messagingSenderId: "442870467494",
+            appId: "1:442870467494:web:dad10a6f5efe13dc96dd67"
+        };
 
         // =========================================
         // 1. Dynamic PWA Manifest Generation
@@ -2005,151 +2210,24 @@
 
         const LOCAL_DATA_KEY = 'duepre_tracker_v4_data';
         const SYNC_CODE_KEY = 'duepre_tracker_v4_sync_code';
+        const PLAYER_NAME_KEY = 'duepre_tracker_v4_player_name';
         const AUTH_STORAGE_KEY = 'duepre_tracker_v4_passcode_auth';
         const CORRECT_PASSCODE = '0530';
         const META_COLORS = ['#38bdf8', '#fbbf24', '#fb7185', '#34d399', '#a78bfa', '#fb923c', '#2dd4bf', '#64748b'];
 
         // =========================================
-        // 2.5 Passcode Lock Controller
-        // =========================================
-        let pinInput = '';
-        let pinEvaluating = false;
-        let isAppUnlocked = false;
-
-        function updatePinDots(statusClass = '') {
-            const dots = document.querySelectorAll('#pin-dots .pin-dot');
-            dots.forEach((dot, idx) => {
-                dot.classList.remove('filled', 'success', 'error');
-                if (statusClass) {
-                    dot.classList.add(statusClass);
-                } else if (idx < pinInput.length) {
-                    dot.classList.add('filled');
-                }
-            });
-        }
-
-        function showPasscodeOverlay() {
-            isAppUnlocked = false;
-            pinInput = '';
-            pinEvaluating = false;
-            document.body.classList.add('app-locked');
-            const overlay = document.getElementById('passcode-overlay');
-            if (overlay) {
-                overlay.classList.remove('unlocked', 'hidden');
-            }
-            const errEl = document.getElementById('pin-error-msg');
-            if (errEl) errEl.textContent = '';
-            updatePinDots();
-        }
-
-        function unlockApp(immediate = false) {
-            isAppUnlocked = true;
-            document.body.classList.remove('app-locked');
-            const overlay = document.getElementById('passcode-overlay');
-            if (!overlay) return;
-            if (immediate) {
-                overlay.classList.add('unlocked', 'hidden');
-            } else {
-                overlay.classList.add('unlocked');
-                setTimeout(() => {
-                    if (isAppUnlocked) overlay.classList.add('hidden');
-                }, 360);
-            }
-        }
-
-        function handlePinDigit(digit) {
-            if (isAppUnlocked || pinEvaluating) return;
-            if (pinInput.length >= 4) return;
-            const errEl = document.getElementById('pin-error-msg');
-            if (errEl) errEl.textContent = '';
-
-            pinInput += digit;
-            updatePinDots();
-
-            if (pinInput.length === 4) {
-                pinEvaluating = true;
-                if (pinInput === CORRECT_PASSCODE) {
-                    updatePinDots('success');
-                    safeStorage.setItem(AUTH_STORAGE_KEY, '1');
-                    setTimeout(() => {
-                        unlockApp(false);
-                        pinInput = '';
-                        pinEvaluating = false;
-                    }, 260);
-                } else {
-                    updatePinDots('error');
-                    const dotsWrap = document.getElementById('pin-dots');
-                    if (errEl) errEl.textContent = 'パスコードが違います';
-                    if (dotsWrap) {
-                        dotsWrap.classList.remove('shake');
-                        void dotsWrap.offsetWidth; // trigger reflow
-                        dotsWrap.classList.add('shake');
-                    }
-                    setTimeout(() => {
-                        pinInput = '';
-                        pinEvaluating = false;
-                        if (dotsWrap) dotsWrap.classList.remove('shake');
-                        updatePinDots();
-                    }, 550);
-                }
-            }
-        }
-
-        function handlePinAction(action) {
-            if (isAppUnlocked || pinEvaluating) return;
-            if (action === 'clear') {
-                pinInput = '';
-            } else if (action === 'backspace') {
-                pinInput = pinInput.slice(0, -1);
-            }
-            const errEl = document.getElementById('pin-error-msg');
-            if (errEl) errEl.textContent = '';
-            updatePinDots();
-        }
-
-        function initPasscodeLock() {
-            if (safeStorage.getItem(AUTH_STORAGE_KEY) === '1') {
-                unlockApp(true);
-            } else {
-                showPasscodeOverlay();
-            }
-
-            document.querySelectorAll('.pin-key[data-pin]').forEach(btn => {
-                btn.addEventListener('click', () => handlePinDigit(btn.getAttribute('data-pin')));
-            });
-            document.querySelectorAll('.pin-key[data-pin-action]').forEach(btn => {
-                btn.addEventListener('click', () => handlePinAction(btn.getAttribute('data-pin-action')));
-            });
-
-            window.addEventListener('keydown', (e) => {
-                if (isAppUnlocked) return;
-                if (/^[0-9]$/.test(e.key)) {
-                    e.preventDefault();
-                    handlePinDigit(e.key);
-                } else if (e.key === 'Backspace') {
-                    e.preventDefault();
-                    handlePinAction('backspace');
-                } else if (e.key === 'Escape') {
-                    e.preventDefault();
-                    handlePinAction('clear');
-                }
-            });
-        }
-
-        // =========================================
-        // 3. Application State
+        // 3. Application State & Sync Code Helpers
         // =========================================
         let records = [];
         let myDecks = [];
         let oppDecks = [];
+        let roomPlayers = [];
 
         let db = null;
         let auth = null;
         let currentUser = null;
-        let unsubscribeSync = null;
-        let isApplyingRemote = false;
-
-        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-duepre-tracker';
+        let unsubscribeDecks = null;
+        let unsubscribeMatches = null;
 
         function generateSyncCode() {
             const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -2157,18 +2235,35 @@
             return `DP-${part()}-${part()}`;
         }
 
-        function getOrCreateSyncCode() {
-            let code = safeStorage.getItem(SYNC_CODE_KEY);
-            if (!code || !/^[A-Z0-9-]{4,24}$/.test(code)) {
+        function sanitizeSyncCode(raw) {
+            return String(raw || '').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '');
+        }
+
+        function getInitialSyncCode() {
+            try {
+                const params = new URLSearchParams(window.location.search);
+                const urlRoom = sanitizeSyncCode(params.get('room'));
+                if (urlRoom && urlRoom.length >= 4) {
+                    safeStorage.setItem(SYNC_CODE_KEY, urlRoom);
+                    return urlRoom;
+                }
+            } catch (e) {}
+            let code = sanitizeSyncCode(safeStorage.getItem(SYNC_CODE_KEY));
+            if (!code || code.length < 4) {
                 code = generateSyncCode();
                 safeStorage.setItem(SYNC_CODE_KEY, code);
             }
             return code;
         }
 
+        function getInitialPlayerName() {
+            const saved = (safeStorage.getItem(PLAYER_NAME_KEY) || '').trim();
+            return saved || '自分';
+        }
+
         const state = {
             activeTab: 'record',
-            deckSubTab: 'my', // 'my' | 'opp'
+            deckSubTab: 'my',
             format: 'ND',
             myDeck: null,
             oppDeck: null,
@@ -2182,178 +2277,29 @@
             confirmAction: null,
             donutData: [],
             filteredTotal: 0,
-            syncCode: getOrCreateSyncCode()
+            syncCode: getInitialSyncCode(),
+            playerName: getInitialPlayerName(),
+            statsPlayerFilter: 'ALL',
+            historyPlayerFilter: 'ALL'
         };
 
         let toastTimer = null;
 
         // =========================================
-        // 4. Firebase Cloud Sync Logic
+        // 4. Utility Helpers
         // =========================================
-        function updateSyncBadge(mode, text) {
-            const badge = document.getElementById('btn-open-sync');
-            const txt = document.getElementById('sync-status-text');
-            if (!badge || !txt) return;
-            badge.classList.remove('synced', 'syncing', 'local');
-            badge.classList.add(mode);
-            txt.textContent = text;
+        function showToast(msg, isError = false) {
+            const el = document.getElementById('toast');
+            if (!el) return;
+            el.textContent = msg;
+            el.classList.toggle('error', isError);
+            el.classList.add('show');
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
         }
 
-        async function initFirebase() {
-            try {
-                if (typeof __firebase_config === 'undefined' || !__firebase_config) {
-                    updateSyncBadge('local', 'ローカル保存');
-                    document.getElementById('sync-auth-info').textContent = 'オフライン / ローカルモード';
-                    return;
-                }
-                const firebaseConfig = JSON.parse(__firebase_config);
-                const app = initializeApp(firebaseConfig);
-                db = getFirestore(app);
-                auth = getAuth(app);
-
-                updateSyncBadge('syncing', '認証中...');
-
-                // RULE 3: Auth before any Firestore query
-                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                    await signInWithCustomToken(auth, __initial_auth_token);
-                } else {
-                    await signInAnonymously(auth);
-                }
-
-                onAuthStateChanged(auth, (user) => {
-                    currentUser = user;
-                    const authInfo = document.getElementById('sync-auth-info');
-                    if (user) {
-                        const label = user.isAnonymous ? '匿名認証 (同期コード有効)' : (user.email || 'Googleログイン済み');
-                        if (authInfo) authInfo.textContent = label;
-                        connectSyncRoom(state.syncCode);
-                    } else {
-                        if (authInfo) authInfo.textContent = '未認証';
-                        updateSyncBadge('local', 'ローカル保存');
-                    }
-                });
-            } catch (e) {
-                updateSyncBadge('local', 'ローカル保存');
-                const authInfo = document.getElementById('sync-auth-info');
-                if (authInfo) authInfo.textContent = 'ローカル保存のみ';
-            }
-        }
-
-        function getSyncDocRef(code) {
-            // RULE 1: Strict public data path for multi-device sync room
-            return doc(db, 'artifacts', appId, 'public', 'data', 'sync_rooms', code);
-        }
-
-        function connectSyncRoom(code) {
-            if (!db || !currentUser) {
-                updateSyncBadge('local', 'ローカル保存');
-                return;
-            }
-            if (unsubscribeSync) {
-                unsubscribeSync();
-                unsubscribeSync = null;
-            }
-
-            state.syncCode = code;
-            safeStorage.setItem(SYNC_CODE_KEY, code);
-            document.getElementById('display-sync-code').textContent = code;
-            updateSyncBadge('syncing', '同期中...');
-
-            const docRef = getSyncDocRef(code);
-            unsubscribeSync = onSnapshot(
-                docRef,
-                (snap) => {
-                    if (snap.exists()) {
-                        const data = snap.data();
-                        isApplyingRemote = true;
-                        records = Array.isArray(data.records) ? data.records : [];
-                        myDecks = Array.isArray(data.myDecks) ? data.myDecks : [];
-                        oppDecks = Array.isArray(data.oppDecks) ? data.oppDecks : [];
-                        saveLocalOnly();
-                        if (!state.myDeck && myDecks.length > 0) state.myDeck = myDecks[0].name;
-                        renderAll();
-                        isApplyingRemote = false;
-                        updateSyncBadge('synced', 'クラウド同期済み');
-                    } else {
-                        // Room does not exist yet: push current local data if any
-                        updateSyncBadge('synced', 'クラウド同期済み');
-                        if (records.length > 0 || myDecks.length > 0 || oppDecks.length > 0) {
-                            pushToCloud();
-                        }
-                    }
-                },
-                (err) => {
-                    updateSyncBadge('local', 'ローカル保存');
-                }
-            );
-        }
-
-        async function pushToCloud() {
-            if (!db || !currentUser || isApplyingRemote) return;
-            try {
-                updateSyncBadge('syncing', '同期中...');
-                const docRef = getSyncDocRef(state.syncCode);
-                await setDoc(docRef, {
-                    version: 4,
-                    updatedAt: new Date().toISOString(),
-                    records: records,
-                    myDecks: myDecks,
-                    oppDecks: oppDecks
-                });
-                updateSyncBadge('synced', 'クラウド同期済み');
-            } catch (e) {
-                updateSyncBadge('local', 'ローカル保存');
-            }
-        }
-
-        // =========================================
-        // 5. Local Persistence & Combined Save
-        // =========================================
-        function loadLocalData() {
-            try {
-                const raw = safeStorage.getItem(LOCAL_DATA_KEY);
-                if (!raw) return;
-                const parsed = JSON.parse(raw);
-                if (parsed && typeof parsed === 'object') {
-                    records = Array.isArray(parsed.records) ? parsed.records : [];
-                    myDecks = Array.isArray(parsed.myDecks) ? parsed.myDecks : [];
-                    oppDecks = Array.isArray(parsed.oppDecks) ? parsed.oppDecks : [];
-                }
-            } catch (e) {
-                records = []; myDecks = []; oppDecks = [];
-            }
-        }
-
-        function saveLocalOnly() {
-            try {
-                safeStorage.setItem(LOCAL_DATA_KEY, JSON.stringify({
-                    version: 4,
-                    records,
-                    myDecks,
-                    oppDecks
-                }));
-            } catch (e) {}
-        }
-
-        function saveData() {
-            saveLocalOnly();
-            pushToCloud();
-        }
-
-        function createDeckObj(name) {
-            return {
-                id: 'dk_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
-                name: name.trim(),
-                pinned: false,
-                createdAt: Date.now()
-            };
-        }
-
-        // =========================================
-        // 6. Utilities
-        // =========================================
         function escapeHtml(str) {
-            return String(str == null ? '' : str)
+            return String(str || '')
                 .replace(/&/g, '&amp;')
                 .replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;')
@@ -2361,59 +2307,40 @@
                 .replace(/'/g, '&#39;');
         }
 
-        function showToast(msg, isError = false) {
-            const el = document.getElementById('toast');
-            el.textContent = (isError ? '! ' : '✓ ') + msg;
-            el.classList.toggle('error', isError);
-            el.classList.add('show');
-            if (toastTimer) clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
-        }
-
-        function openModal(id) {
-            const el = document.getElementById(id);
-            if (el) el.classList.add('open');
-        }
-
-        function closeModal(id) {
-            const el = document.getElementById(id);
-            if (el) el.classList.remove('open');
-        }
-
-        function showConfirm(title, desc, onOk) {
-            document.getElementById('modal-confirm-title').textContent = title;
-            document.getElementById('modal-confirm-desc').textContent = desc;
-            state.confirmAction = onOk;
-            openModal('modal-confirm');
-        }
-
-        function copyTextFallback(text) {
-            const ta = document.createElement('textarea');
-            ta.value = text;
-            ta.style.position = 'fixed';
-            ta.style.opacity = '0';
-            document.body.appendChild(ta);
-            ta.select();
+        function formatDateTime(iso) {
             try {
-                document.execCommand('copy');
-                showToast('同期コードをコピーしました');
-            } catch (e) {
-                showToast('コピーに失敗しました', true);
-            }
-            document.body.removeChild(ta);
-        }
-
-        function formatDateTime(isoStr) {
-            try {
-                const d = new Date(isoStr);
+                const d = new Date(iso);
                 if (isNaN(d.getTime())) return '';
-                return `${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
-            } catch (e) { return ''; }
+                const m = String(d.getMonth() + 1).padStart(2, '0');
+                const day = String(d.getDate()).padStart(2, '0');
+                const h = String(d.getHours()).padStart(2, '0');
+                const min = String(d.getMinutes()).padStart(2, '0');
+                return `${m}/${day} ${h}:${min}`;
+            } catch (e) {
+                return '';
+            }
         }
 
         function getTodayFileStr() {
             const d = new Date();
-            return d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0');
+            return `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`;
+        }
+
+        function copyTextFallback(text) {
+            try {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.focus();
+                ta.select();
+                const ok = document.execCommand('copy');
+                document.body.removeChild(ta);
+                return ok;
+            } catch (e) {
+                return false;
+            }
         }
 
         function downloadFile(content, filename, mimeType) {
@@ -2426,122 +2353,627 @@
                 document.body.appendChild(a);
                 a.click();
                 document.body.removeChild(a);
-                URL.revokeObjectURL(url);
+                setTimeout(() => URL.revokeObjectURL(url), 1000);
             } catch (e) {
-                showToast('ファイルの出力に失敗しました', true);
+                showToast('ファイルのダウンロードに失敗しました', true);
+            }
+        }
+
+        function openModal(id) {
+            const el = document.getElementById(id);
+            if (el) el.classList.add('open');
+        }
+
+        function closeModal(id) {
+            const el = document.getElementById(id);
+            if (el) el.classList.remove('open');
+        }
+
+        function openConfirmModal(title, desc, onConfirm) {
+            document.getElementById('modal-confirm-title').textContent = title;
+            document.getElementById('modal-confirm-desc').textContent = desc;
+            state.confirmAction = onConfirm;
+            openModal('modal-confirm');
+        }
+
+        // =========================================
+        // 5. Passcode Lock Screen Logic
+        // =========================================
+        let enteredPin = '';
+        let pinLockedInput = false;
+
+        function isPasscodeAuthenticated() {
+            return safeStorage.getItem(AUTH_STORAGE_KEY) === 'unlocked_0530';
+        }
+
+        function updatePinDots(statusClass = '') {
+            const dots = document.querySelectorAll('#pin-dots .pin-dot');
+            dots.forEach((dot, idx) => {
+                dot.className = 'pin-dot';
+                if (statusClass) {
+                    dot.classList.add(statusClass);
+                } else if (idx < enteredPin.length) {
+                    dot.classList.add('filled');
+                }
+            });
+        }
+
+        function unlockApp(immediate = false) {
+            const overlay = document.getElementById('passcode-overlay');
+            document.body.classList.remove('app-locked');
+            if (overlay) {
+                if (immediate) {
+                    overlay.style.display = 'none';
+                    overlay.classList.add('unlocked');
+                } else {
+                    overlay.classList.add('unlocked');
+                    setTimeout(() => { overlay.style.display = 'none'; }, 380);
+                }
+            }
+        }
+
+        function lockApp() {
+            safeStorage.removeItem(AUTH_STORAGE_KEY);
+            enteredPin = '';
+            pinLockedInput = false;
+            document.getElementById('pin-error-msg').textContent = '';
+            updatePinDots();
+            const overlay = document.getElementById('passcode-overlay');
+            if (overlay) {
+                overlay.style.display = 'flex';
+                requestAnimationFrame(() => overlay.classList.remove('unlocked'));
+            }
+            document.body.classList.add('app-locked');
+        }
+
+        function handlePinDigit(digit) {
+            if (pinLockedInput || enteredPin.length >= 4) return;
+            document.getElementById('pin-error-msg').textContent = '';
+            enteredPin += digit;
+            updatePinDots();
+
+            if (enteredPin.length === 4) {
+                pinLockedInput = true;
+                if (enteredPin === CORRECT_PASSCODE) {
+                    updatePinDots('success');
+                    safeStorage.setItem(AUTH_STORAGE_KEY, 'unlocked_0530');
+                    setTimeout(() => {
+                        unlockApp(false);
+                        pinLockedInput = false;
+                    }, 260);
+                } else {
+                    updatePinDots('error');
+                    const dotsWrap = document.getElementById('pin-dots');
+                    dotsWrap.classList.remove('shake');
+                    void dotsWrap.offsetWidth;
+                    dotsWrap.classList.add('shake');
+                    document.getElementById('pin-error-msg').textContent = 'パスコードが違います';
+                    setTimeout(() => {
+                        enteredPin = '';
+                        updatePinDots();
+                        dotsWrap.classList.remove('shake');
+                        pinLockedInput = false;
+                    }, 620);
+                }
+            }
+        }
+
+        function setupPasscodeLock() {
+            if (isPasscodeAuthenticated()) {
+                unlockApp(true);
+            }
+
+            document.querySelectorAll('.pin-key[data-pin]').forEach(btn => {
+                btn.addEventListener('click', () => handlePinDigit(btn.dataset.pin));
+            });
+
+            document.querySelectorAll('.pin-key[data-pin-action]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    if (pinLockedInput) return;
+                    const act = btn.dataset.pinAction;
+                    if (act === 'clear') {
+                        enteredPin = '';
+                        document.getElementById('pin-error-msg').textContent = '';
+                        updatePinDots();
+                    } else if (act === 'backspace') {
+                        enteredPin = enteredPin.slice(0, -1);
+                        document.getElementById('pin-error-msg').textContent = '';
+                        updatePinDots();
+                    }
+                });
+            });
+
+            window.addEventListener('keydown', e => {
+                if (!document.body.classList.contains('app-locked')) return;
+                if (e.key >= '0' && e.key <= '9') {
+                    e.preventDefault();
+                    handlePinDigit(e.key);
+                } else if (e.key === 'Backspace') {
+                    e.preventDefault();
+                    if (!pinLockedInput) {
+                        enteredPin = enteredPin.slice(0, -1);
+                        updatePinDots();
+                    }
+                } else if (e.key === 'Escape') {
+                    e.preventDefault();
+                    if (!pinLockedInput) {
+                        enteredPin = '';
+                        document.getElementById('pin-error-msg').textContent = '';
+                        updatePinDots();
+                    }
+                }
+            });
+        }
+
+        // =========================================
+        // 6. Firebase Cloud Sync (Room + Per-Match Docs)
+        // =========================================
+        function updateSyncBadge(mode, label, diagText = '') {
+            const badge = document.getElementById('btn-open-sync');
+            const textEl = document.getElementById('sync-status-text');
+            const authInfo = document.getElementById('sync-auth-info');
+            const diagEl = document.getElementById('sync-diag-msg');
+            if (badge) {
+                badge.classList.remove('synced', 'syncing', 'local', 'offline');
+                badge.classList.add(mode);
+            }
+            if (textEl) textEl.textContent = label;
+            if (authInfo) authInfo.textContent = label;
+            if (diagEl && diagText) diagEl.textContent = diagText;
+        }
+
+        function getDecksDocRef(roomId) {
+            return doc(db, 'rooms', roomId, 'meta', 'decks');
+        }
+
+        function getMatchesColRef(roomId) {
+            return collection(db, 'rooms', roomId, 'matches');
+        }
+
+        function getMatchDocRef(roomId, matchId) {
+            return doc(db, 'rooms', roomId, 'matches', matchId);
+        }
+
+        function detachRoomListeners() {
+            if (unsubscribeDecks) { unsubscribeDecks(); unsubscribeDecks = null; }
+            if (unsubscribeMatches) { unsubscribeMatches(); unsubscribeMatches = null; }
+        }
+
+        function attachRoomListeners(roomId) {
+            if (!db || !currentUser) return;
+            detachRoomListeners();
+            updateSyncBadge('syncing', '同期中...', `ルーム ${roomId} に接続しています...`);
+
+            // 1. Listen to rooms/{roomId}/meta/decks
+            unsubscribeDecks = onSnapshot(
+                getDecksDocRef(roomId),
+                (snap) => {
+                    if (snap.exists()) {
+                        const data = snap.data();
+                        myDecks = Array.isArray(data.myDecks) ? data.myDecks : [];
+                        oppDecks = Array.isArray(data.oppDecks) ? data.oppDecks : [];
+                        roomPlayers = Array.isArray(data.players)
+                            ? data.players.filter(p => typeof p === 'string' && p.trim())
+                            : [];
+                        saveLocalOnly();
+                        if (!state.myDeck && myDecks.length > 0) state.myDeck = myDecks[0].name;
+                        renderAll();
+                    }
+                    updateSyncBadge('synced', '同期中', `ルーム ${roomId} とリアルタイム同期しています`);
+                },
+                (err) => {
+                    console.warn('Decks snapshot error:', err);
+                    updateSyncBadge('offline', 'オフライン', 'クラウド読み取りに失敗しました（ルールまたは通信を確認してください）');
+                }
+            );
+
+            // 2. Listen to rooms/{roomId}/matches
+            unsubscribeMatches = onSnapshot(
+                getMatchesColRef(roomId),
+                (querySnap) => {
+                    const cloudMatches = [];
+                    querySnap.forEach((docSnap) => {
+                        const d = docSnap.data();
+                        if (d && d.id) cloudMatches.push(d);
+                    });
+                    cloudMatches.sort((a, b) => new Date(b.date || 0) - new Date(a.date || 0));
+                    records = cloudMatches;
+                    saveLocalOnly();
+                    renderAll();
+                    updateSyncBadge('synced', '同期中', `ルーム ${roomId}（${records.length}戦）と同期中`);
+                },
+                (err) => {
+                    console.warn('Matches snapshot error:', err);
+                    updateSyncBadge('offline', 'オフライン', '対戦データの同期エラー（ローカル保存で動作中）');
+                }
+            );
+        }
+
+        async function syncDecksToCloud() {
+            if (!db || !currentUser) return;
+            try {
+                if (state.playerName && !roomPlayers.includes(state.playerName)) {
+                    roomPlayers.push(state.playerName);
+                }
+                await setDoc(getDecksDocRef(state.syncCode), {
+                    myDecks,
+                    oppDecks,
+                    players: roomPlayers,
+                    updatedAt: new Date().toISOString()
+                });
+            } catch (e) {
+                console.warn('syncDecksToCloud failed:', e);
+                updateSyncBadge('offline', 'オフライン', 'デッキ情報のクラウド保存に失敗しました');
+            }
+        }
+
+        async function syncMatchToCloud(record) {
+            if (!db || !currentUser || !record || !record.id) return;
+            try {
+                await setDoc(getMatchDocRef(state.syncCode, record.id), record);
+            } catch (e) {
+                console.warn('syncMatchToCloud failed:', e);
+                updateSyncBadge('offline', 'オフライン', '対戦記録のクラウド保存に失敗しました');
+            }
+        }
+
+        async function deleteMatchFromCloud(recordId) {
+            if (!db || !currentUser || !recordId) return;
+            try {
+                await deleteDoc(getMatchDocRef(state.syncCode, recordId));
+            } catch (e) {
+                console.warn('deleteMatchFromCloud failed:', e);
+            }
+        }
+
+        async function batchWriteMatchesToCloud(matchList) {
+            if (!db || !currentUser || !Array.isArray(matchList) || matchList.length === 0) return;
+            try {
+                const CHUNK = 400;
+                for (let i = 0; i < matchList.length; i += CHUNK) {
+                    const slice = matchList.slice(i, i + CHUNK);
+                    const batch = writeBatch(db);
+                    slice.forEach(m => {
+                        if (m && m.id) batch.set(getMatchDocRef(state.syncCode, m.id), m);
+                    });
+                    await batch.commit();
+                }
+            } catch (e) {
+                console.warn('batchWriteMatchesToCloud failed:', e);
+            }
+        }
+
+        async function batchDeleteMatchesFromCloud(matchIds) {
+            if (!db || !currentUser || !Array.isArray(matchIds) || matchIds.length === 0) return;
+            try {
+                const CHUNK = 400;
+                for (let i = 0; i < matchIds.length; i += CHUNK) {
+                    const slice = matchIds.slice(i, i + CHUNK);
+                    const batch = writeBatch(db);
+                    slice.forEach(id => {
+                        if (id) batch.delete(getMatchDocRef(state.syncCode, id));
+                    });
+                    await batch.commit();
+                }
+            } catch (e) {
+                console.warn('batchDeleteMatchesFromCloud failed:', e);
+            }
+        }
+
+        function initFirebase() {
+            try {
+                const app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+
+                onAuthStateChanged(auth, (user) => {
+                    if (user) {
+                        currentUser = user;
+                        attachRoomListeners(state.syncCode);
+                    }
+                });
+
+                signInAnonymously(auth).catch((err) => {
+                    console.warn('Anonymous sign-in failed:', err);
+                    updateSyncBadge('local', 'ローカル保存', 'Firebaseの匿名認証が未有効かオフラインです');
+                });
+            } catch (e) {
+                console.warn('Firebase init failed:', e);
+                updateSyncBadge('local', 'ローカル保存', 'オフラインまたは制限環境のためローカル保存で動作中');
             }
         }
 
         // =========================================
-        // 7. Navigation
+        // 7. Local Persistence & Player Management
         // =========================================
-        function switchTab(tabName) {
-            state.activeTab = tabName;
-            document.querySelectorAll('.view-section').forEach(sec => {
-                sec.classList.toggle('active', sec.id === 'view-' + tabName);
+        function loadLocalData() {
+            try {
+                const raw = safeStorage.getItem(LOCAL_DATA_KEY);
+                if (!raw) return;
+                const parsed = JSON.parse(raw);
+                if (parsed && typeof parsed === 'object') {
+                    records = Array.isArray(parsed.records) ? parsed.records : [];
+                    myDecks = Array.isArray(parsed.myDecks) ? parsed.myDecks : [];
+                    oppDecks = Array.isArray(parsed.oppDecks) ? parsed.oppDecks : [];
+                    roomPlayers = Array.isArray(parsed.players) ? parsed.players : [];
+                }
+            } catch (e) {
+                records = [];
+                myDecks = [];
+                oppDecks = [];
+                roomPlayers = [];
+            }
+        }
+
+        function saveLocalOnly() {
+            try {
+                safeStorage.setItem(LOCAL_DATA_KEY, JSON.stringify({
+                    version: 6,
+                    records,
+                    myDecks,
+                    oppDecks,
+                    players: roomPlayers
+                }));
+            } catch (e) {}
+        }
+
+        function getRecordPlayer(r) {
+            return (r && typeof r.player === 'string' && r.player.trim()) ? r.player.trim() : '未設定';
+        }
+
+        function getAllPlayersList() {
+            const set = new Set();
+            if (state.playerName) set.add(state.playerName);
+            roomPlayers.forEach(p => { if (p && p.trim()) set.add(p.trim()); });
+            let hasUnassigned = false;
+            records.forEach(r => {
+                const p = getRecordPlayer(r);
+                if (p === '未設定') hasUnassigned = true;
+                else set.add(p);
             });
-            document.querySelectorAll('.pc-nav-btn, .sp-nav-btn').forEach(btn => {
-                btn.classList.toggle('active', btn.getAttribute('data-tab') === tabName);
+            const list = Array.from(set);
+            list.sort((a, b) => {
+                if (a === state.playerName) return -1;
+                if (b === state.playerName) return 1;
+                return a.localeCompare(b, 'ja');
+            });
+            if (hasUnassigned) list.push('未設定');
+            return list;
+        }
+
+        function setCurrentPlayerName(rawName, shouldSync = true) {
+            const name = String(rawName || '').trim();
+            if (!name) return false;
+            const prevName = state.playerName;
+            state.playerName = name;
+            safeStorage.setItem(PLAYER_NAME_KEY, name);
+            if (!roomPlayers.includes(name)) {
+                roomPlayers.push(name);
+            }
+            if (state.statsPlayerFilter === prevName) state.statsPlayerFilter = name;
+            if (state.historyPlayerFilter === prevName) state.historyPlayerFilter = name;
+            saveLocalOnly();
+            if (shouldSync) syncDecksToCloud();
+            renderAll();
+            return true;
+        }
+
+        function openPlayerModal() {
+            const inp = document.getElementById('input-player-name');
+            inp.value = state.playerName;
+
+            const existing = getAllPlayersList().filter(p => p !== '未設定');
+            const pickerWrap = document.getElementById('room-players-picker-wrap');
+            const pickerEl = document.getElementById('room-players-picker');
+            if (existing.length > 0) {
+                pickerWrap.classList.remove('hidden');
+                pickerEl.innerHTML = '';
+                existing.forEach(p => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'deck-chip' + (p === state.playerName ? ' selected-my' : '');
+                    btn.textContent = (p === state.playerName ? '✓ ' : '👤 ') + p;
+                    btn.addEventListener('click', () => {
+                        setCurrentPlayerName(p, true);
+                        closeModal('modal-player');
+                        showToast(`記録者を「${p}」に切り替えました`);
+                    });
+                    pickerEl.appendChild(btn);
+                });
+            } else {
+                pickerWrap.classList.add('hidden');
+            }
+
+            const unassignedCount = records.filter(r => getRecordPlayer(r) === '未設定').length;
+            const unassignedBox = document.getElementById('unassigned-records-box');
+            if (unassignedCount > 0) {
+                unassignedBox.classList.remove('hidden');
+                document.getElementById('unassigned-records-text').textContent =
+                    `記録者が未設定の過去データが ${unassignedCount} 件あります。「${state.playerName}」の記録として紐づけることができます。`;
+            } else {
+                unassignedBox.classList.add('hidden');
+            }
+
+            openModal('modal-player');
+            setTimeout(() => inp.focus(), 60);
+        }
+
+        function renderPlayerFilterBar(containerId, currentVal, onSelect) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            const players = getAllPlayersList();
+
+            if (currentVal !== 'ALL' && !players.includes(currentVal)) {
+                currentVal = 'ALL';
+                onSelect('ALL', true);
+            }
+
+            const countMap = {};
+            records.forEach(r => {
+                const p = getRecordPlayer(r);
+                countMap[p] = (countMap[p] || 0) + 1;
             });
 
-            if (tabName === 'record') renderRecordView();
-            if (tabName === 'stats') renderStatsView();
-            if (tabName === 'decks') renderDecksView();
-            if (tabName === 'history') renderHistoryView();
+            container.innerHTML = '';
+
+            // 1. ALL (Me + Friends)
+            const allBtn = document.createElement('button');
+            allBtn.type = 'button';
+            allBtn.className = 'player-filter-chip' + (currentVal === 'ALL' ? ' active' : '');
+            const namedPlayersCount = players.filter(p => p !== '未設定').length;
+            const allLabel = namedPlayersCount >= 2 ? '👥 全員（自分＋友達）' : '👥 全員（合算）';
+            allBtn.textContent = `${allLabel} (${records.length})`;
+            allBtn.addEventListener('click', () => onSelect('ALL'));
+            container.appendChild(allBtn);
+
+            // 2. Individual players
+            players.forEach(p => {
+                const isMe = (p === state.playerName);
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                const activeClass = currentVal === p ? (' active ' + (isMe ? 'is-me' : 'is-friend')) : '';
+                btn.className = 'player-filter-chip' + activeClass;
+                const label = isMe ? `👤 ${p}（自分）` : (p === '未設定' ? '👤 未設定' : `👤 ${p}`);
+                btn.textContent = `${label} (${countMap[p] || 0})`;
+                btn.addEventListener('click', () => onSelect(p));
+                container.appendChild(btn);
+            });
         }
 
         // =========================================
-        // 8. TAB 1: Record Match
+        // 8. TAB 1: Record Match Logic
         // =========================================
-        function getOppEncounterCounts() {
-            const counts = {};
-            records.forEach(r => { counts[r.oppDeck] = (counts[r.oppDeck] || 0) + 1; });
-            return counts;
+        function getOppFrequencyMap() {
+            const map = {};
+            records.forEach(r => {
+                if (r.oppDeck) map[r.oppDeck] = (map[r.oppDeck] || 0) + 1;
+            });
+            return map;
+        }
+
+        function getSortedMyDecks() {
+            return [...myDecks].sort((a, b) => {
+                if (!!b.pinned !== !!a.pinned) return (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0);
+                return (a.createdAt || 0) - (b.createdAt || 0);
+            });
+        }
+
+        function getSortedOppDecks() {
+            const freq = getOppFrequencyMap();
+            return [...oppDecks].sort((a, b) => {
+                if (!!b.pinned !== !!a.pinned) return (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0);
+                if (state.oppSortMode === 'freq') {
+                    const diff = (freq[b.name] || 0) - (freq[a.name] || 0);
+                    if (diff !== 0) return diff;
+                }
+                return (a.createdAt || 0) - (b.createdAt || 0);
+            });
         }
 
         function renderRecordView() {
-            const total = records.length;
-            const wins = records.filter(r => r.result === 'WIN').length;
+            const playerDisplay = document.getElementById('current-player-display');
+            if (playerDisplay) playerDisplay.textContent = `👤 ${state.playerName}`;
+            const syncPlayerInfo = document.getElementById('sync-player-info');
+            if (syncPlayerInfo) syncPlayerInfo.textContent = state.playerName;
+
+            const myRecords = records.filter(r => getRecordPlayer(r) === state.playerName);
+            const useOwn = myRecords.length > 0;
+            const targetRecs = useOwn ? myRecords : records;
+            const total = targetRecs.length;
+            const wins = targetRecs.filter(r => r.result === 'WIN').length;
+
+            const statusLabel = document.getElementById('mini-status-label');
+            if (statusLabel) {
+                statusLabel.textContent = useOwn
+                    ? `通算戦績（${state.playerName}）`
+                    : '通算戦績（ルーム全体）';
+            }
             document.getElementById('mini-record').textContent = `${wins}勝 ${total - wins}敗`;
             document.getElementById('mini-winrate').textContent = total > 0 ? `${((wins / total) * 100).toFixed(1)}%` : '--%';
 
-            const sampleBtn = document.getElementById('header-sample-btn');
-            sampleBtn.classList.toggle('hidden', records.length > 0 || myDecks.length > 0);
+            const headerSampleBtn = document.getElementById('header-sample-btn');
+            if (headerSampleBtn) headerSampleBtn.classList.toggle('hidden', records.length > 0);
 
-            document.getElementById('btn-fmt-ND').classList.toggle('selected-cyan', state.format === 'ND');
-            document.getElementById('btn-fmt-AD').classList.toggle('selected-gold', state.format === 'AD');
-            document.getElementById('btn-turn-FIRST').classList.toggle('selected-cyan', state.turn === 'FIRST');
-            document.getElementById('btn-turn-SECOND').classList.toggle('selected-gold', state.turn === 'SECOND');
-            document.getElementById('btn-res-WIN').classList.toggle('selected-win', state.result === 'WIN');
-            document.getElementById('btn-res-LOSE').classList.toggle('selected-lose', state.result === 'LOSE');
+            // Format buttons
+            document.getElementById('btn-fmt-ND').className = 'big-toggle-btn' + (state.format === 'ND' ? ' selected-cyan' : '');
+            document.getElementById('btn-fmt-AD').className = 'big-toggle-btn' + (state.format === 'AD' ? ' selected-gold' : '');
+
+            // Turn buttons
+            document.getElementById('btn-turn-FIRST').className = 'big-toggle-btn' + (state.turn === 'FIRST' ? ' selected-cyan' : '');
+            document.getElementById('btn-turn-SECOND').className = 'big-toggle-btn' + (state.turn === 'SECOND' ? ' selected-gold' : '');
+
+            // Result buttons
+            document.getElementById('btn-res-WIN').className = 'big-toggle-btn' + (state.result === 'WIN' ? ' selected-win' : '');
+            document.getElementById('btn-res-LOSE').className = 'big-toggle-btn' + (state.result === 'LOSE' ? ' selected-lose' : '');
+
+            // My deck chips
             document.getElementById('selected-my-label').textContent = state.myDeck || '未選択';
-
-            // My Deck Chips
-            const sortedMy = [...myDecks].sort((a, b) => (a.pinned !== b.pinned ? (a.pinned ? -1 : 1) : a.createdAt - b.createdAt));
-            const myContainer = document.getElementById('my-deck-chips');
-            myContainer.innerHTML = '';
-            sortedMy.forEach(d => {
+            const myChipsEl = document.getElementById('my-deck-chips');
+            myChipsEl.innerHTML = '';
+            getSortedMyDecks().forEach(d => {
                 const btn = document.createElement('button');
                 btn.type = 'button';
                 btn.className = 'deck-chip' + (state.myDeck === d.name ? ' selected-my' : '');
                 btn.textContent = (d.pinned ? '★ ' : '') + d.name;
-                btn.addEventListener('click', () => { state.myDeck = d.name; renderRecordView(); });
-                myContainer.appendChild(btn);
+                btn.addEventListener('click', () => {
+                    state.myDeck = d.name;
+                    renderRecordView();
+                });
+                myChipsEl.appendChild(btn);
             });
             const addMyBtn = document.createElement('button');
             addMyBtn.type = 'button';
             addMyBtn.className = 'deck-chip-add';
             addMyBtn.textContent = '＋ 新しいデッキを追加';
             addMyBtn.addEventListener('click', () => openAddDeckModal('my'));
-            myContainer.appendChild(addMyBtn);
+            myChipsEl.appendChild(addMyBtn);
 
-            // Opp Deck Chips
+            // Opp deck sort pills
             document.getElementById('opp-sort-freq').classList.toggle('active', state.oppSortMode === 'freq');
             document.getElementById('opp-sort-reg').classList.toggle('active', state.oppSortMode === 'reg');
 
-            const oppCounts = getOppEncounterCounts();
-            const sortedOpp = [...oppDecks].sort((a, b) => {
-                if (a.pinned !== b.pinned) return a.pinned ? -1 : 1;
-                if (state.oppSortMode === 'freq') {
-                    const diff = (oppCounts[b.name] || 0) - (oppCounts[a.name] || 0);
-                    if (diff !== 0) return diff;
-                }
-                return a.createdAt - b.createdAt;
-            });
-
-            const oppContainer = document.getElementById('opp-deck-chips');
-            oppContainer.innerHTML = '';
-            sortedOpp.forEach(d => {
+            // Opp deck chips
+            const freqMap = getOppFrequencyMap();
+            const oppChipsEl = document.getElementById('opp-deck-chips');
+            oppChipsEl.innerHTML = '';
+            getSortedOppDecks().forEach(d => {
                 const btn = document.createElement('button');
                 btn.type = 'button';
                 btn.className = 'deck-chip' + (state.oppDeck === d.name ? ' selected-opp' : '');
-                const cnt = oppCounts[d.name] || 0;
-                btn.textContent = (d.pinned ? '★ ' : '') + d.name + (state.oppSortMode === 'freq' && cnt > 0 ? ` (${cnt})` : '');
-                btn.addEventListener('click', () => { state.oppDeck = d.name; renderRecordView(); });
-                oppContainer.appendChild(btn);
+                const cnt = freqMap[d.name] || 0;
+                btn.textContent = (d.pinned ? '★ ' : '') + d.name + (cnt > 0 ? ` (${cnt})` : '');
+                btn.addEventListener('click', () => {
+                    state.oppDeck = d.name;
+                    renderRecordView();
+                });
+                oppChipsEl.appendChild(btn);
             });
             const addOppBtn = document.createElement('button');
             addOppBtn.type = 'button';
             addOppBtn.className = 'deck-chip-add';
             addOppBtn.textContent = '＋ 新しいデッキを追加';
             addOppBtn.addEventListener('click', () => openAddDeckModal('opp'));
-            oppContainer.appendChild(addOppBtn);
+            oppChipsEl.appendChild(addOppBtn);
 
-            // Recent 6 Matches (Right Column)
+            // Recent matches panel
             const recentEl = document.getElementById('recent-mini-list');
-            const recent = records.slice(0, 6);
+            const recent = records.slice(0, 10);
             if (recent.length === 0) {
                 recentEl.innerHTML = `<div class="empty-state">まだ対戦記録がありません。<br>左のフォームから記録するか、下のボタンからサンプルを試せます。<br><br><button type="button" id="btn-empty-sample" class="tool-btn gold">★ サンプル30戦を読み込む</button></div>`;
                 const eb = document.getElementById('btn-empty-sample');
                 if (eb) eb.addEventListener('click', loadSampleData);
             } else {
-                recentEl.innerHTML = recent.map(r => `
+                recentEl.innerHTML = recent.map(r => {
+                    const pName = getRecordPlayer(r);
+                    const isMe = pName === state.playerName;
+                    return `
                     <div class="recent-mini-item">
-                        <div style="display:flex; align-items:center; justify-content:space-between; gap:6px;">
-                            <div style="display:flex; align-items:center; gap:5px;">
-                                <span class="badge ${r.format === 'ND' ? 'badge-nd' : 'badge-ad'}">${r.format}</span>
-                                <span class="badge ${r.result === 'WIN' ? 'badge-win' : 'badge-lose'}">${r.result}</span>
+                        <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap;">
+                            <div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap;">
+                                <span class="badge ${r.format === 'ND' ? 'badge-nd' : 'badge-ad'}">${escapeHtml(r.format)}</span>
+                                <span class="badge ${r.result === 'WIN' ? 'badge-win' : 'badge-lose'}">${escapeHtml(r.result)}</span>
                                 <span class="badge badge-turn">${r.turn === 'FIRST' ? '先攻' : '後攻'}</span>
+                                <span class="badge badge-player ${isMe ? 'is-me' : ''}">👤 ${escapeHtml(pName)}</span>
                             </div>
                             <span style="font-size:0.72rem; color:var(--text-muted);">${escapeHtml(formatDateTime(r.date))}</span>
                         </div>
@@ -2550,8 +2982,8 @@
                             <span style="color:var(--text-muted); font-size:0.75rem;"> vs </span>
                             <span style="color:var(--accent-gold);">${escapeHtml(r.oppDeck)}</span>
                         </div>
-                    </div>
-                `).join('');
+                    </div>`;
+                }).join('');
             }
         }
 
@@ -2562,30 +2994,143 @@
             if (!state.result) return showToast('勝敗を選択してください', true);
 
             const memoInput = document.getElementById('record-memo');
-            records.unshift({
+            const newRecord = {
                 id: 'rec_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
                 date: new Date().toISOString(),
+                player: state.playerName,
                 format: state.format,
                 myDeck: state.myDeck,
                 oppDeck: state.oppDeck,
                 turn: state.turn,
                 result: state.result,
                 memo: memoInput.value.trim()
-            });
+            };
 
-            saveData();
+            records.unshift(newRecord);
+            const addedNewPlayer = !roomPlayers.includes(state.playerName);
+            if (addedNewPlayer) roomPlayers.push(state.playerName);
+
+            saveLocalOnly();
+            syncMatchToCloud(newRecord);
+            if (addedNewPlayer) syncDecksToCloud();
+
             state.oppDeck = null;
             state.turn = null;
             state.result = null;
             memoInput.value = '';
             renderRecordView();
-            showToast('対戦を記録しました！');
+            showToast(`${state.playerName} の対戦を記録しました！`);
         }
 
         // =========================================
-        // 9. TAB 2: Stats & Meta
+        // 9. TAB 2: Stats & Meta Analysis
         // =========================================
+        function setDonutCenter(label, val, sub, color = '#ffffff') {
+            const lblEl = document.getElementById('donut-center-label');
+            const valEl = document.getElementById('donut-center-val');
+            const subEl = document.getElementById('donut-center-sub');
+            if (lblEl) lblEl.textContent = label;
+            if (valEl) {
+                valEl.textContent = val;
+                valEl.style.color = color;
+            }
+            if (subEl) subEl.textContent = sub;
+        }
+
+        function renderDonutChart(metaList, total) {
+            const svg = document.getElementById('meta-donut-svg');
+            if (!svg) return;
+            const cx = 110, cy = 110, r = 82, strokeW = 28;
+            const circ = 2 * Math.PI * r;
+
+            if (total === 0 || metaList.length === 0) {
+                svg.innerHTML = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#1b2845" stroke-width="${strokeW}"></circle>`;
+                setDonutCenter('総対戦数', '0', 'MATCHES', '#94a3b8');
+                return;
+            }
+
+            // Group top 7 + Others
+            let slices = [];
+            if (metaList.length <= 8) {
+                slices = metaList.map((m, i) => ({
+                    name: m.opp,
+                    count: m.total,
+                    share: m.share,
+                    color: META_COLORS[i % META_COLORS.length]
+                }));
+            } else {
+                const top7 = metaList.slice(0, 7).map((m, i) => ({
+                    name: m.opp,
+                    count: m.total,
+                    share: m.share,
+                    color: META_COLORS[i]
+                }));
+                const restCount = metaList.slice(7).reduce((acc, cur) => acc + cur.total, 0);
+                top7.push({
+                    name: 'その他',
+                    count: restCount,
+                    share: (restCount / total) * 100,
+                    color: META_COLORS[7]
+                });
+                slices = top7;
+            }
+
+            state.donutData = slices;
+            state.filteredTotal = total;
+
+            let offset = 0;
+            let circlesHtml = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#0f172a" stroke-width="${strokeW}"></circle>`;
+            slices.forEach((sl, idx) => {
+                const dashLen = (sl.count / total) * circ;
+                const gap = slices.length > 1 ? 2 : 0;
+                const visibleLen = Math.max(0.5, dashLen - gap);
+                circlesHtml += `
+                    <circle
+                        class="donut-seg"
+                        data-idx="${idx}"
+                        cx="${cx}" cy="${cy}" r="${r}"
+                        fill="none"
+                        stroke="${sl.color}"
+                        stroke-width="${strokeW}"
+                        stroke-dasharray="${visibleLen} ${circ}"
+                        stroke-dashoffset="${-offset}"
+                        style="cursor:pointer; transition: stroke-width 0.15s ease, opacity 0.15s ease;"
+                    ></circle>`;
+                offset += dashLen;
+            });
+
+            svg.innerHTML = circlesHtml;
+            setDonutCenter('総対戦数', String(total), 'MATCHES', '#ffffff');
+
+            svg.querySelectorAll('.donut-seg').forEach(seg => {
+                const idx = Number(seg.dataset.idx);
+                const sl = slices[idx];
+                const highlight = () => {
+                    svg.querySelectorAll('.donut-seg').forEach(s => {
+                        s.style.opacity = s === seg ? '1' : '0.45';
+                        s.setAttribute('stroke-width', s === seg ? String(strokeW + 4) : String(strokeW));
+                    });
+                    setDonutCenter(sl.name, `${sl.share.toFixed(1)}%`, `${sl.count}戦`, sl.color);
+                };
+                const reset = () => {
+                    svg.querySelectorAll('.donut-seg').forEach(s => {
+                        s.style.opacity = '1';
+                        s.setAttribute('stroke-width', String(strokeW));
+                    });
+                    setDonutCenter('総対戦数', String(total), 'MATCHES', '#ffffff');
+                };
+                seg.addEventListener('mouseenter', highlight);
+                seg.addEventListener('mouseleave', reset);
+                seg.addEventListener('click', highlight);
+            });
+        }
+
         function renderStatsView() {
+            renderPlayerFilterBar('stats-player-filter-bar', state.statsPlayerFilter, (selected, silent) => {
+                state.statsPlayerFilter = selected;
+                if (!silent) renderStatsView();
+            });
+
             const myDeckSelect = document.getElementById('stats-filter-mydeck');
             const prevVal = myDeckSelect.value;
             const nameSet = new Set();
@@ -2605,17 +3150,40 @@
             const fmtFilter = document.getElementById('stats-filter-format').value;
             const myFilter = myDeckSelect.value;
             const periodFilter = document.getElementById('stats-filter-period').value;
+            const playerFilter = state.statsPlayerFilter;
 
             const isFilteredByMy = myFilter !== 'ALL';
             document.getElementById('meta-scope-badge').classList.toggle('hidden', !isFilteredByMy);
             document.getElementById('btn-reset-mydeck-filter').classList.toggle('hidden', !isFilteredByMy);
 
+            const playerBadge = document.getElementById('meta-player-badge');
+            if (playerBadge) {
+                if (playerFilter === 'ALL') {
+                    playerBadge.textContent = '👥 全員（合算）';
+                    playerBadge.style.background = 'var(--accent-gold-bg)';
+                    playerBadge.style.borderColor = 'rgba(251, 191, 36, 0.45)';
+                    playerBadge.style.color = 'var(--accent-gold)';
+                } else if (playerFilter === state.playerName) {
+                    playerBadge.textContent = `👤 ${playerFilter}（自分）`;
+                    playerBadge.style.background = 'var(--accent-cyan-bg)';
+                    playerBadge.style.borderColor = 'rgba(56, 189, 248, 0.45)';
+                    playerBadge.style.color = 'var(--accent-cyan)';
+                } else {
+                    playerBadge.textContent = `👤 ${playerFilter}`;
+                    playerBadge.style.background = 'rgba(167, 139, 250, 0.16)';
+                    playerBadge.style.borderColor = 'rgba(167, 139, 250, 0.45)';
+                    playerBadge.style.color = '#c4b5fd';
+                }
+            }
+
             let filtered = records.filter(r => {
+                if (playerFilter !== 'ALL' && getRecordPlayer(r) !== playerFilter) return false;
                 if (fmtFilter !== 'ALL' && r.format !== fmtFilter) return false;
                 if (isFilteredByMy && r.myDeck !== myFilter) return false;
                 return true;
             });
 
+            // Period filtering (records are sorted newest first)
             if (periodFilter === 'TODAY') {
                 const todayStr = new Date().toDateString();
                 filtered = filtered.filter(r => new Date(r.date).toDateString() === todayStr);
@@ -2626,215 +3194,219 @@
             }
 
             const total = filtered.length;
-            state.filteredTotal = total;
-
             const wins = filtered.filter(r => r.result === 'WIN').length;
-            const firsts = filtered.filter(r => r.turn === 'FIRST');
-            const fWins = firsts.filter(r => r.result === 'WIN').length;
-            const seconds = filtered.filter(r => r.turn === 'SECOND');
-            const sWins = seconds.filter(r => r.result === 'WIN').length;
+            const losses = total - wins;
+            const firstRecs = filtered.filter(r => r.turn === 'FIRST');
+            const firstWins = firstRecs.filter(r => r.result === 'WIN').length;
+            const secondRecs = filtered.filter(r => r.turn === 'SECOND');
+            const secondWins = secondRecs.filter(r => r.result === 'WIN').length;
 
             document.getElementById('kpi-total-matches').textContent = `${total}戦`;
-            document.getElementById('kpi-total-wl').textContent = `${wins}勝 ${total - wins}敗`;
+            document.getElementById('kpi-total-wl').textContent = `${wins}勝 ${losses}敗`;
             document.getElementById('kpi-total-wr').textContent = total > 0 ? `${((wins / total) * 100).toFixed(1)}%` : '0.0%';
-            document.getElementById('kpi-first-wr').textContent = firsts.length > 0 ? `${((fWins / firsts.length) * 100).toFixed(1)}%` : '0.0%';
-            document.getElementById('kpi-first-wl').textContent = `${fWins}勝 ${firsts.length - fWins}敗`;
-            document.getElementById('kpi-second-wr').textContent = seconds.length > 0 ? `${((sWins / seconds.length) * 100).toFixed(1)}%` : '0.0%';
-            document.getElementById('kpi-second-wl').textContent = `${sWins}勝 ${seconds.length - sWins}敗`;
+            document.getElementById('kpi-first-wr').textContent = firstRecs.length > 0 ? `${((firstWins / firstRecs.length) * 100).toFixed(1)}%` : '--%';
+            document.getElementById('kpi-first-wl').textContent = `${firstWins}勝 ${firstRecs.length - firstWins}敗`;
+            document.getElementById('kpi-second-wr').textContent = secondRecs.length > 0 ? `${((secondWins / secondRecs.length) * 100).toFixed(1)}%` : '--%';
+            document.getElementById('kpi-second-wl').textContent = `${secondWins}勝 ${secondRecs.length - secondWins}敗`;
 
-            const map = {};
+            // Group by opponent deck
+            const oppMap = {};
             filtered.forEach(r => {
                 const opp = r.oppDeck || '不明';
-                if (!map[opp]) map[opp] = { opp, total: 0, wins: 0, fTotal: 0, fWins: 0, sTotal: 0, sWins: 0 };
-                const m = map[opp];
-                m.total++;
-                if (r.result === 'WIN') m.wins++;
-                if (r.turn === 'FIRST') { m.fTotal++; if (r.result === 'WIN') m.fWins++; }
-                else if (r.turn === 'SECOND') { m.sTotal++; if (r.result === 'WIN') m.sWins++; }
+                if (!oppMap[opp]) {
+                    oppMap[opp] = { opp, total: 0, wins: 0, fTotal: 0, fWins: 0, sTotal: 0, sWins: 0 };
+                }
+                const item = oppMap[opp];
+                item.total++;
+                const isWin = r.result === 'WIN';
+                if (isWin) item.wins++;
+                if (r.turn === 'FIRST') {
+                    item.fTotal++;
+                    if (isWin) item.fWins++;
+                } else {
+                    item.sTotal++;
+                    if (isWin) item.sWins++;
+                }
             });
 
-            const byShare = Object.values(map).map(m => ({
-                opp: m.opp,
-                total: m.total,
-                wins: m.wins,
-                losses: m.total - m.wins,
-                wr: m.total > 0 ? (m.wins / m.total) * 100 : 0,
+            const metaList = Object.values(oppMap).map(m => ({
+                ...m,
                 share: total > 0 ? (m.total / total) * 100 : 0,
+                wr: m.total > 0 ? (m.wins / m.total) * 100 : 0,
                 fWr: m.fTotal > 0 ? (m.fWins / m.fTotal) * 100 : -1,
-                sWr: m.sTotal > 0 ? (m.sWins / m.sTotal) * 100 : -1,
-                fTotal: m.fTotal,
-                sTotal: m.sTotal
+                sWr: m.sTotal > 0 ? (m.sWins / m.sTotal) * 100 : -1
             })).sort((a, b) => b.total - a.total || b.wr - a.wr);
 
-            if (byShare.length > 0) {
-                document.getElementById('kpi-top-opp').textContent = byShare[0].opp;
-                document.getElementById('kpi-top-share').textContent = `使用率 ${byShare[0].share.toFixed(1)}% (${byShare[0].total}戦)`;
+            // Top encountered KPI
+            if (metaList.length > 0) {
+                const top = metaList[0];
+                document.getElementById('kpi-top-opp').textContent = top.opp;
+                document.getElementById('kpi-top-opp').title = top.opp;
+                document.getElementById('kpi-top-share').textContent = `使用率 ${top.share.toFixed(1)}% (${top.total}戦)`;
             } else {
                 document.getElementById('kpi-top-opp').textContent = '-';
                 document.getElementById('kpi-top-share').textContent = '使用率 --% (0戦)';
             }
 
-            renderDonutAndRanking(byShare, total);
-            renderMatchupTable(byShare);
-        }
-
-        function highlightDonut(idx) {
-            const labelEl = document.getElementById('donut-center-label');
-            const valEl = document.getElementById('donut-center-val');
-            const subEl = document.getElementById('donut-center-sub');
-            const segs = document.querySelectorAll('.donut-seg');
-
-            if (idx === null || !state.donutData[idx]) {
-                labelEl.textContent = '総対戦数';
-                valEl.textContent = String(state.filteredTotal);
-                valEl.style.color = '#ffffff';
-                subEl.textContent = 'MATCHES';
-                subEl.style.color = 'var(--accent-cyan)';
-                segs.forEach(s => s.setAttribute('opacity', '1'));
-                return;
-            }
-
-            const item = state.donutData[idx];
-            labelEl.textContent = item.label;
-            valEl.textContent = `${item.share.toFixed(1)}%`;
-            valEl.style.color = item.color;
-            subEl.textContent = `${item.count}戦`;
-            subEl.style.color = '#cbd5e1';
-            segs.forEach((s, i) => s.setAttribute('opacity', i === idx ? '1' : '0.32'));
-        }
-
-        function renderDonutAndRanking(byShare, total) {
-            const svg = document.getElementById('meta-donut-svg');
-            const listEl = document.getElementById('meta-ranking-list');
-            const r = 82;
-            const circumference = 2 * Math.PI * r;
-
-            if (total === 0 || byShare.length === 0) {
-                state.donutData = [];
-                svg.innerHTML = `<circle cx="110" cy="110" r="${r}" fill="none" stroke="#1b2845" stroke-width="26"></circle>`;
-                highlightDonut(null);
-                listEl.innerHTML = '<div class="empty-state">該当する対戦データがありません。</div>';
-                return;
-            }
-
-            const top7 = byShare.slice(0, 7);
-            const others = byShare.slice(7);
-            const donutItems = top7.map((m, i) => ({ label: m.opp, count: m.total, share: m.share, color: META_COLORS[i] }));
-            if (others.length > 0) {
-                const otherCount = others.reduce((acc, cur) => acc + cur.total, 0);
-                donutItems.push({ label: `その他 (${others.length}種)`, count: otherCount, share: (otherCount / total) * 100, color: META_COLORS[7] });
-            }
-            state.donutData = donutItems;
-
-            let svgHtml = `<circle cx="110" cy="110" r="${r}" fill="none" stroke="#080d19" stroke-width="28"></circle>`;
-            let cumulativePct = 0;
-            const gap = donutItems.length > 1 ? 1.6 : 0;
-
-            donutItems.forEach((item, idx) => {
-                const dashLen = (item.share / 100) * circumference;
-                const visibleLen = Math.max(0, dashLen - gap);
-                const dashOffset = -(cumulativePct / 100) * circumference;
-                cumulativePct += item.share;
-
-                svgHtml += `<circle cx="110" cy="110" r="${r}" fill="none" stroke="${item.color}" stroke-width="26"
-                    stroke-dasharray="${visibleLen.toFixed(2)} ${circumference.toFixed(2)}"
-                    stroke-dashoffset="${dashOffset.toFixed(2)}"
-                    class="donut-seg" data-idx="${idx}" style="cursor:pointer; transition: opacity 0.2s;"></circle>`;
-            });
-
-            svg.innerHTML = svgHtml;
-            svg.querySelectorAll('.donut-seg').forEach(seg => {
-                const idx = Number(seg.getAttribute('data-idx'));
-                seg.addEventListener('mouseenter', () => highlightDonut(idx));
-                seg.addEventListener('mouseleave', () => highlightDonut(null));
-                seg.addEventListener('click', () => highlightDonut(idx));
-            });
-            highlightDonut(null);
-
-            listEl.innerHTML = '';
-            byShare.forEach((m, idx) => {
-                const color = idx < 7 ? META_COLORS[idx] : META_COLORS[7];
-                const donutIdx = idx < 7 ? idx : 7;
-                const row = document.createElement('div');
-                row.className = 'meta-rank-item';
-                row.innerHTML = `
-                    <div class="meta-rank-top">
-                        <div class="meta-rank-name-wrap">
-                            <span class="color-dot" style="background:${color}"></span>
-                            <span class="meta-rank-name">${escapeHtml(m.opp)}</span>
+            // Render Donut & Ranking
+            renderDonutChart(metaList, total);
+            const rankEl = document.getElementById('meta-ranking-list');
+            if (metaList.length === 0) {
+                rankEl.innerHTML = '<div class="empty-state">表示できるデータがありません</div>';
+            } else {
+                rankEl.innerHTML = '';
+                metaList.forEach((m, idx) => {
+                    const color = idx < 7 ? META_COLORS[idx] : META_COLORS[7];
+                    const row = document.createElement('div');
+                    row.className = 'meta-rank-item';
+                    row.innerHTML = `
+                        <div class="meta-rank-top">
+                            <div class="meta-rank-name-wrap">
+                                <span style="font-size:0.75rem; font-weight:900; color:var(--text-muted); width:18px;">#${idx + 1}</span>
+                                <span class="color-dot" style="background:${color};"></span>
+                                <span class="meta-rank-name">${escapeHtml(m.opp)}</span>
+                            </div>
+                            <div class="meta-rank-nums">
+                                <strong style="color:${color};">${m.share.toFixed(1)}%</strong>
+                                <span style="color:var(--text-secondary); font-size:0.76rem;">(${m.total}戦)</span>
+                            </div>
                         </div>
-                        <div class="meta-rank-nums">
-                            <strong style="color:#fff;">${m.share.toFixed(1)}%</strong>
-                            <span style="color:var(--text-secondary);">${m.total}戦</span>
-                        </div>
-                    </div>
-                    <div class="bar-track">
-                        <div class="bar-fill" style="width:${Math.min(100, m.share).toFixed(1)}%; background:${color};"></div>
-                    </div>`;
-                row.addEventListener('mouseenter', () => highlightDonut(donutIdx));
-                row.addEventListener('mouseleave', () => highlightDonut(null));
-                row.addEventListener('click', () => highlightDonut(donutIdx));
-                listEl.appendChild(row);
+                        <div class="bar-track">
+                            <div class="bar-fill" style="width:${Math.min(100, m.share)}%; background:${color};"></div>
+                        </div>`;
+                    row.addEventListener('mouseenter', () => {
+                        setDonutCenter(m.opp, `${m.share.toFixed(1)}%`, `${m.total}戦`, color);
+                    });
+                    row.addEventListener('mouseleave', () => {
+                        setDonutCenter('総対戦数', String(total), 'MATCHES', '#ffffff');
+                    });
+                    row.addEventListener('click', () => {
+                        setDonutCenter(m.opp, `${m.share.toFixed(1)}%`, `${m.total}戦`, color);
+                    });
+                    rankEl.appendChild(row);
+                });
+            }
+
+            // Sort Matchup Table
+            const tableRows = [...metaList].sort((a, b) => {
+                const k = state.tableSortKey;
+                let cmp = 0;
+                if (k === 'opp') cmp = a.opp.localeCompare(b.opp, 'ja');
+                else cmp = (a[k] || 0) - (b[k] || 0);
+                return state.tableSortDir === 'asc' ? cmp : -cmp;
             });
-        }
 
-        function renderMatchupTable(baseList) {
-            const tbody = document.getElementById('matchup-table-body');
-            const key = state.tableSortKey;
-            const dir = state.tableSortDir === 'asc' ? 1 : -1;
-
+            // Sort indicators
             document.querySelectorAll('.data-table th[data-sort]').forEach(th => {
                 const ind = th.querySelector('.sort-ind');
-                ind.textContent = th.getAttribute('data-sort') === key ? (state.tableSortDir === 'asc' ? '▲' : '▼') : '';
+                if (!ind) return;
+                if (th.dataset.sort === state.tableSortKey) {
+                    ind.textContent = state.tableSortDir === 'asc' ? '▲' : '▼';
+                    th.style.color = 'var(--accent-cyan)';
+                } else {
+                    ind.textContent = '';
+                    th.style.color = '';
+                }
             });
 
-            if (baseList.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="7" class="empty-state">該当する対戦データがありません</td></tr>';
-                return;
+            const tbody = document.getElementById('matchup-table-body');
+            if (tableRows.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="7" class="empty-state">条件に一致する対戦データがありません</td></tr>';
+            } else {
+                tbody.innerHTML = tableRows.map(m => {
+                    const wrColor = m.wr >= 55 ? 'var(--color-win)' : (m.wr < 45 ? 'var(--color-lose)' : 'var(--accent-cyan)');
+                    const fText = m.fTotal > 0 ? `${m.fWr.toFixed(0)}% (${m.fWins}-${m.fTotal - m.fWins})` : '-';
+                    const sText = m.sTotal > 0 ? `${m.sWr.toFixed(0)}% (${m.sWins}-${m.sTotal - m.sWins})` : '-';
+                    return `
+                        <tr>
+                            <td style="font-weight:800;">${escapeHtml(m.opp)}</td>
+                            <td class="center" style="font-weight:700; color:var(--accent-gold);">${m.share.toFixed(1)}%</td>
+                            <td class="center" style="font-weight:700;">${m.total}戦</td>
+                            <td class="center"><span style="color:var(--color-win); font-weight:700;">${m.wins}</span> - <span style="color:var(--color-lose); font-weight:700;">${m.total - m.wins}</span></td>
+                            <td>
+                                <div class="wr-cell">
+                                    <strong style="color:${wrColor}; width:46px;">${m.wr.toFixed(1)}%</strong>
+                                    <div class="bar-track" style="flex:1;">
+                                        <div class="bar-fill" style="width:${m.wr}%; background:${wrColor};"></div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="center" style="font-size:0.78rem; color:var(--text-secondary);">${fText}</td>
+                            <td class="center" style="font-size:0.78rem; color:var(--text-secondary);">${sText}</td>
+                        </tr>`;
+                }).join('');
             }
-
-            const sorted = [...baseList].sort((a, b) => {
-                if (key === 'opp') return a.opp.localeCompare(b.opp, 'ja') * dir;
-                return (a[key] - b[key]) * dir || (b.total - a.total);
-            });
-
-            tbody.innerHTML = sorted.map(m => {
-                const wrColor = m.wr >= 60 ? 'var(--color-win)' : m.wr >= 45 ? 'var(--accent-gold)' : 'var(--color-lose)';
-                const fStr = m.fTotal > 0 ? `${Math.round(m.fWr)}%` : '-';
-                const sStr = m.sTotal > 0 ? `${Math.round(m.sWr)}%` : '-';
-                return `<tr>
-                    <td style="font-weight:700;">${escapeHtml(m.opp)}</td>
-                    <td class="center" style="color:var(--accent-gold); font-weight:700;">${m.share.toFixed(1)}%</td>
-                    <td class="center">${m.total}</td>
-                    <td class="center" style="white-space:nowrap;">
-                        <span style="color:var(--color-win); font-weight:800;">${m.wins}</span> - <span style="color:var(--color-lose); font-weight:800;">${m.losses}</span>
-                    </td>
-                    <td>
-                        <div class="wr-cell">
-                            <div class="bar-track" style="flex:1;"><div class="bar-fill" style="width:${m.wr.toFixed(1)}%; background:${wrColor};"></div></div>
-                            <span style="font-weight:800; color:${wrColor}; width:44px; text-align:right;">${m.wr.toFixed(1)}%</span>
-                        </div>
-                    </td>
-                    <td class="center" style="color:var(--text-secondary);">${fStr}</td>
-                    <td class="center" style="color:var(--text-secondary);">${sStr}</td>
-                </tr>`;
-            }).join('');
         }
 
         // =========================================
         // 10. TAB 3: Deck Manager
         // =========================================
-        function renderDecksView() {
+        function addDeck(type, rawName, autoSelect = false) {
+            const name = String(rawName || '').trim();
+            if (!name) return false;
+            const list = type === 'my' ? myDecks : oppDecks;
+            const exists = list.find(d => d.name === name);
+            if (exists) {
+                if (autoSelect) {
+                    if (type === 'my') state.myDeck = exists.name;
+                    else state.oppDeck = exists.name;
+                }
+                showToast(`「${name}」は既に登録されています`);
+                renderAll();
+                return true;
+            }
+            const newDeck = {
+                id: `${type}_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+                name,
+                pinned: false,
+                createdAt: Date.now()
+            };
+            list.push(newDeck);
+            if (autoSelect) {
+                if (type === 'my') state.myDeck = name;
+                else state.oppDeck = name;
+            }
+            saveLocalOnly();
+            syncDecksToCloud();
+            renderAll();
+            showToast(`「${name}」を追加しました`);
+            return true;
+        }
+
+        function openAddDeckModal(type) {
+            state.addModalTarget = type;
+            document.getElementById('modal-add-deck-title').textContent =
+                type === 'my' ? '自分の新しいデッキを追加' : '相手の新しいデッキを追加';
+            const inp = document.getElementById('input-modal-add-deck');
+            inp.value = '';
+            openModal('modal-add-deck');
+            setTimeout(() => inp.focus(), 60);
+        }
+
+        function openEditDeckModal(type, deckId) {
+            const list = type === 'my' ? myDecks : oppDecks;
+            const target = list.find(d => d.id === deckId);
+            if (!target) return;
+            state.editModalTarget = { type, deckId, oldName: target.name };
+            const inp = document.getElementById('input-modal-edit-deck');
+            inp.value = target.name;
+            document.getElementById('chk-edit-sync').checked = true;
+            openModal('modal-edit-deck');
+            setTimeout(() => inp.focus(), 60);
+        }
+
+        function renderDeckManager() {
             document.getElementById('manage-my-count').textContent = myDecks.length;
             document.getElementById('manage-opp-count').textContent = oppDecks.length;
 
-            document.getElementById('subtab-my').className = 'subtab-btn' + (state.deckSubTab === 'my' ? ' active-my' : '');
-            document.getElementById('subtab-opp').className = 'subtab-btn' + (state.deckSubTab === 'opp' ? ' active-opp' : '');
-            document.getElementById('panel-manage-my').classList.toggle('hidden', state.deckSubTab !== 'my');
-            document.getElementById('panel-manage-opp').classList.toggle('hidden', state.deckSubTab !== 'opp');
+            const isMy = state.deckSubTab === 'my';
+            document.getElementById('subtab-my').className = 'subtab-btn' + (isMy ? ' active-my' : '');
+            document.getElementById('subtab-opp').className = 'subtab-btn' + (!isMy ? ' active-opp' : '');
+            document.getElementById('panel-manage-my').classList.toggle('hidden', !isMy);
+            document.getElementById('panel-manage-opp').classList.toggle('hidden', isMy);
 
-            renderDeckList('my', myDecks, document.getElementById('manage-my-deck-list'));
-            renderDeckList('opp', oppDecks, document.getElementById('manage-opp-deck-list'));
+            renderDeckList('my', getSortedMyDecks(), document.getElementById('manage-my-deck-list'));
+            renderDeckList('opp', getSortedOppDecks(), document.getElementById('manage-opp-deck-list'));
         }
 
         function renderDeckList(type, list, container) {
@@ -2843,88 +3415,73 @@
                 container.innerHTML = '<div class="empty-state">登録されているデッキはありません</div>';
                 return;
             }
-            const sorted = [...list].sort((a, b) => (a.pinned !== b.pinned ? (a.pinned ? -1 : 1) : a.createdAt - b.createdAt));
-            sorted.forEach(deck => {
+            list.forEach(d => {
                 const row = document.createElement('div');
                 row.className = 'deck-row';
                 row.innerHTML = `
                     <div class="deck-row-left">
-                        <button type="button" class="pin-btn ${deck.pinned ? 'pinned' : ''}" title="ピン留め切替">${deck.pinned ? '★' : '☆'}</button>
-                        <span class="deck-row-name">${escapeHtml(deck.name)}</span>
+                        <button type="button" class="pin-btn ${d.pinned ? 'pinned' : ''}" title="ピン留め切替">${d.pinned ? '★' : '☆'}</button>
+                        <span class="deck-row-name">${escapeHtml(d.name)}</span>
                     </div>
                     <div class="deck-row-actions">
                         <button type="button" class="btn-sm btn-edit">編集</button>
                         <button type="button" class="btn-sm danger btn-del">削除</button>
                     </div>`;
+
                 row.querySelector('.pin-btn').addEventListener('click', () => {
-                    deck.pinned = !deck.pinned;
-                    saveData();
-                    renderDecksView();
+                    d.pinned = !d.pinned;
+                    saveLocalOnly();
+                    syncDecksToCloud();
+                    renderAll();
                 });
-                row.querySelector('.btn-edit').addEventListener('click', () => openEditDeckModal(type, deck.id, deck.name));
+
+                row.querySelector('.btn-edit').addEventListener('click', () => {
+                    openEditDeckModal(type, d.id);
+                });
+
                 row.querySelector('.btn-del').addEventListener('click', () => {
-                    showConfirm('デッキの削除', `「${deck.name}」を一覧から削除しますか？（過去の対戦記録は残ります）`, () => {
-                        if (type === 'my') {
-                            myDecks = myDecks.filter(d => d.id !== deck.id);
-                            if (state.myDeck === deck.name) state.myDeck = null;
-                        } else {
-                            oppDecks = oppDecks.filter(d => d.id !== deck.id);
-                            if (state.oppDeck === deck.name) state.oppDeck = null;
+                    openConfirmModal(
+                        'デッキを削除',
+                        `「${d.name}」をデッキ一覧から削除しますか？（過去の対戦記録自体は残ります）`,
+                        () => {
+                            if (type === 'my') {
+                                myDecks = myDecks.filter(x => x.id !== d.id);
+                                if (state.myDeck === d.name) state.myDeck = null;
+                            } else {
+                                oppDecks = oppDecks.filter(x => x.id !== d.id);
+                                if (state.oppDeck === d.name) state.oppDeck = null;
+                            }
+                            saveLocalOnly();
+                            syncDecksToCloud();
+                            renderAll();
+                            showToast(`「${d.name}」を削除しました`);
                         }
-                        saveData();
-                        renderDecksView();
-                        showToast('デッキを削除しました');
-                    });
+                    );
                 });
+
                 container.appendChild(row);
             });
-        }
-
-        function addDeck(type, rawName, autoSelect) {
-            const name = rawName.trim();
-            if (!name) return false;
-            const list = type === 'my' ? myDecks : oppDecks;
-            if (!list.some(d => d.name === name)) {
-                list.push(createDeckObj(name));
-                saveData();
-            }
-            if (autoSelect) {
-                if (type === 'my') state.myDeck = name;
-                else state.oppDeck = name;
-            }
-            return true;
-        }
-
-        function openAddDeckModal(type) {
-            state.addModalTarget = type;
-            document.getElementById('modal-add-deck-title').textContent = type === 'my' ? '自分のデッキを追加' : '相手のデッキを追加';
-            const inp = document.getElementById('input-modal-add-deck');
-            inp.value = '';
-            openModal('modal-add-deck');
-            setTimeout(() => inp.focus(), 60);
-        }
-
-        function openEditDeckModal(type, id, currentName) {
-            state.editModalTarget = { type, id };
-            const inp = document.getElementById('input-modal-edit-deck');
-            inp.value = currentName;
-            document.getElementById('chk-edit-sync').checked = true;
-            openModal('modal-edit-deck');
-            setTimeout(() => inp.focus(), 60);
         }
 
         // =========================================
         // 11. TAB 4: History & Data
         // =========================================
         function renderHistoryView() {
+            renderPlayerFilterBar('history-player-filter-bar', state.historyPlayerFilter, (selected, silent) => {
+                state.historyPlayerFilter = selected;
+                if (!silent) renderHistoryView();
+            });
+
             const keyword = document.getElementById('history-search').value.trim().toLowerCase();
             const fmt = document.getElementById('history-filter-format').value;
+            const playerFilter = state.historyPlayerFilter;
             const listEl = document.getElementById('history-list');
 
             const filtered = records.filter(r => {
+                if (playerFilter !== 'ALL' && getRecordPlayer(r) !== playerFilter) return false;
                 if (fmt !== 'ALL' && r.format !== fmt) return false;
                 if (keyword) {
-                    const hay = `${r.myDeck} ${r.oppDeck} ${r.memo || ''}`.toLowerCase();
+                    const hay = `${getRecordPlayer(r)} ${r.myDeck} ${r.oppDeck} ${r.memo || ''}`.toLowerCase();
                     if (!hay.includes(keyword)) return false;
                 }
                 return true;
@@ -2937,14 +3494,17 @@
             }
 
             filtered.forEach(r => {
+                const pName = getRecordPlayer(r);
+                const isMe = pName === state.playerName;
                 const item = document.createElement('div');
                 item.className = 'history-item';
                 item.innerHTML = `
                     <div class="history-top">
                         <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-                            <span class="badge ${r.format === 'ND' ? 'badge-nd' : 'badge-ad'}">${r.format}</span>
-                            <span class="badge ${r.result === 'WIN' ? 'badge-win' : 'badge-lose'}">${r.result}</span>
+                            <span class="badge ${r.format === 'ND' ? 'badge-nd' : 'badge-ad'}">${escapeHtml(r.format)}</span>
+                            <span class="badge ${r.result === 'WIN' ? 'badge-win' : 'badge-lose'}">${escapeHtml(r.result)}</span>
                             <span class="badge badge-turn">${r.turn === 'FIRST' ? '先攻' : '後攻'}</span>
+                            <span class="badge badge-player ${isMe ? 'is-me' : ''}">👤 ${escapeHtml(pName)}</span>
                             <span style="font-size:0.75rem; color:var(--text-muted);">${escapeHtml(formatDateTime(r.date))}</span>
                         </div>
                         <button type="button" class="btn-sm danger btn-del-rec">削除</button>
@@ -2957,87 +3517,118 @@
                     ${r.memo ? `<div class="history-memo">${escapeHtml(r.memo)}</div>` : ''}`;
 
                 item.querySelector('.btn-del-rec').addEventListener('click', () => {
-                    records = records.filter(rec => rec.id !== r.id);
-                    saveData();
-                    renderHistoryView();
-                    showToast('記録を削除しました');
+                    openConfirmModal(
+                        '対戦記録を削除',
+                        `${r.myDeck} vs ${r.oppDeck} (${r.result}) の記録を削除しますか？`,
+                        () => {
+                            records = records.filter(x => x.id !== r.id);
+                            saveLocalOnly();
+                            deleteMatchFromCloud(r.id);
+                            renderAll();
+                            showToast('対戦記録を削除しました');
+                        }
+                    );
                 });
+
                 listEl.appendChild(item);
             });
         }
 
-        // =========================================
-        // 12. Sample Data & Import/Export
-        // =========================================
-        function loadSampleData() {
-            const sampleMy = ['赤単速攻', '青黒ハンデス', 'リース連ドラ', '5cコントロール'];
-            const sampleOpp = ['天門', '5cコントロール', '赤単速攻', '青黒ハンデス', '黒緑速攻', 'リース連ドラ', '白単連鎖', 'ドロマー超次元', 'シータ刃鬼'];
+        async function loadSampleData() {
+            const sampleMy = ['黒単デスザーク', '赤白バイク', '青単ムートピア', '白単メタリカ'];
+            const sampleOpp = [
+                '赤白バイク', '黒単デスザーク', '5cジョリー', '赤青ブランド',
+                '青単ムートピア', '白単メタリカ', 'ドロマーロージア', '赤緑モルトNEXT', '青白サザン'
+            ];
 
-            sampleMy.forEach(n => { if (!myDecks.some(d => d.name === n)) myDecks.push(createDeckObj(n)); });
-            sampleOpp.forEach(n => { if (!oppDecks.some(d => d.name === n)) oppDecks.push(createDeckObj(n)); });
+            sampleMy.forEach((n, i) => {
+                if (!myDecks.some(d => d.name === n)) {
+                    myDecks.push({ id: `s_my_${i}_${Date.now()}`, name: n, pinned: i === 0, createdAt: Date.now() + i });
+                }
+            });
+            sampleOpp.forEach((n, i) => {
+                if (!oppDecks.some(d => d.name === n)) {
+                    oppDecks.push({ id: `s_opp_${i}_${Date.now()}`, name: n, pinned: i < 2, createdAt: Date.now() + i });
+                }
+            });
 
             const raw = [
-                ['ND', '赤単速攻', '天門', 'FIRST', 'WIN', '先攻3ターンキルでトリガー貫通'],
-                ['ND', '赤単速攻', '5cコントロール', 'FIRST', 'WIN', 'ブースト前に押し切り'],
-                ['ND', '赤単速攻', '青黒ハンデス', 'SECOND', 'WIN', 'トップ解決でリーサル'],
-                ['ND', '赤単速攻', '天門', 'SECOND', 'LOSE', 'ヘブンズ・ゲート踏んで逆転負け'],
-                ['ND', '赤単速攻', '黒緑速攻', 'FIRST', 'WIN', '先攻の打点差で勝利'],
-                ['ND', '赤単速攻', '5cコントロール', 'SECOND', 'LOSE', '受け札で耐えられた'],
-                ['ND', '赤単速攻', '赤単速攻', 'FIRST', 'WIN', 'ミラー先攻有利をキープ'],
-                ['ND', '赤単速攻', 'リース連ドラ', 'FIRST', 'WIN', 'ブースト前に詰め切り'],
-                ['ND', '青黒ハンデス', '5cコントロール', 'FIRST', 'WIN', '序盤から手札を枯らして完封'],
-                ['ND', '青黒ハンデス', '天門', 'SECOND', 'WIN', 'ハンデスでブロッカーを抜いた'],
-                ['ND', '青黒ハンデス', '赤単速攻', 'SECOND', 'LOSE', '受け札が引けず押し切られた'],
-                ['ND', '青黒ハンデス', '白単連鎖', 'FIRST', 'WIN', '盤面を丁寧に除去してコントロール'],
-                ['ND', '青黒ハンデス', '青黒ハンデス', 'FIRST', 'WIN', 'リソース勝負で勝利'],
-                ['ND', '青黒ハンデス', '黒緑速攻', 'FIRST', 'LOSE', '展開速度に追いつけず'],
-                ['ND', '青黒ハンデス', 'ドロマー超次元', 'SECOND', 'WIN', '超次元クリーチャーを的確に処理'],
-                ['ND', '青黒ハンデス', '天門', 'FIRST', 'WIN', 'LOケアしながら安全にフィニッシュ'],
-                ['ND', 'リース連ドラ', '5cコントロール', 'FIRST', 'WIN', '大型ドラゴン3体展開で押し切り'],
-                ['ND', 'リース連ドラ', '天門', 'SECOND', 'WIN', '過剰打点形成で貫通'],
-                ['ND', 'リース連ドラ', '赤単速攻', 'SECOND', 'LOSE', 'トリガー1枚も出ず敗北'],
-                ['ND', 'リース連ドラ', '黒緑速攻', 'FIRST', 'LOSE', 'ブースト欠損で間に合わず'],
-                ['ND', 'リース連ドラ', 'リース連ドラ', 'FIRST', 'WIN', '先にドラゴンを着地させて勝利'],
-                ['ND', 'リース連ドラ', 'シータ刃鬼', 'SECOND', 'WIN', '速度で押し切り'],
-                ['ND', '5cコントロール', '天門', 'FIRST', 'WIN', '大型呪文連打で盤面制圧'],
-                ['ND', '5cコントロール', '5cコントロール', 'SECOND', 'LOSE', '先にフィニッシャーを着地された'],
-                ['ND', '5cコントロール', '赤単速攻', 'SECOND', 'WIN', 'S・トリガー3枚で完全カウンター'],
-                ['AD', '赤単速攻', '白単連鎖', 'FIRST', 'WIN', 'ADでも速攻が刺さる'],
-                ['AD', '赤単速攻', 'ドロマー超次元', 'SECOND', 'LOSE', 'スパーク踏んで返された'],
-                ['AD', '5cコントロール', '天門', 'FIRST', 'WIN', '長期戦を制して勝利'],
-                ['AD', '5cコントロール', '黒緑速攻', 'SECOND', 'WIN', '全体除去で盤面リセット'],
-                ['AD', '5cコントロール', 'ドロマー超次元', 'FIRST', 'LOSE', 'ハンデス連打でリソース切れ']
+                ['ND', '黒単デスザーク', '赤白バイク', 'FIRST', 'WIN', 'ドゥポイズでテンポ取って勝ち'],
+                ['ND', '黒単デスザーク', '赤白バイク', 'SECOND', 'LOSE', '先3レッゾで貫通'],
+                ['ND', '黒単デスザーク', '5cジョリー', 'FIRST', 'WIN', 'ハンデス刺さりまくり'],
+                ['ND', '黒単デスザーク', '赤青ブランド', 'SECOND', 'WIN', 'グリギャンから最速着地'],
+                ['ND', '黒単デスザーク', '黒単デスザーク', 'FIRST', 'WIN', 'ミラー先攻有利'],
+                ['ND', '黒単デスザーク', '青単ムートピア', 'SECOND', 'LOSE', '4ターン目コンボ決められた'],
+                ['ND', '黒単デスザーク', '赤白バイク', 'FIRST', 'WIN', 'デスザーク2体並べて完封'],
+                ['ND', '黒単デスザーク', '5cジョリー', 'SECOND', 'WIN', 'ヴォーミラ維持でリソース勝ち'],
+                ['ND', '黒単デスザーク', '白単メタリカ', 'FIRST', 'WIN', '小型除去して盤面制圧'],
+                ['ND', '黒単デスザーク', '赤青ブランド', 'FIRST', 'LOSE', '手札事故'],
+                ['ND', '赤白バイク', '黒単デスザーク', 'FIRST', 'WIN', '最速バイクで押し切り'],
+                ['ND', '赤白バイク', '赤白バイク', 'SECOND', 'LOSE', '先攻ザレッド強すぎ'],
+                ['ND', '赤白バイク', '5cジョリー', 'FIRST', 'WIN', 'トリガーケアしてジャスキル'],
+                ['ND', '赤白バイク', '青単ムートピア', 'FIRST', 'WIN', 'コンボ前に決着'],
+                ['ND', '赤白バイク', 'ドロマーロージア', 'SECOND', 'LOSE', '盾厚すぎて無理'],
+                ['ND', '赤白バイク', '赤青ブランド', 'FIRST', 'WIN', 'ホーリー踏ませて逆転'],
+                ['ND', '赤白バイク', '白単メタリカ', 'SECOND', 'WIN', 'レッゾで盤面焼き'],
+                ['ND', '赤白バイク', '黒単デスザーク', 'SECOND', 'LOSE', 'ドゥシーザきつい'],
+                ['ND', '赤白バイク', '5cジョリー', 'SECOND', 'WIN', 'ノートリ貫通'],
+                ['ND', '青単ムートピア', '黒単デスザーク', 'FIRST', 'WIN', 'コーラリアン連打'],
+                ['ND', '青単ムートピア', '赤白バイク', 'SECOND', 'LOSE', '速度負け'],
+                ['ND', '青単ムートピア', '5cジョリー', 'FIRST', 'WIN', '4ターンループ気味にフィニッシュ'],
+                ['ND', '青単ムートピア', 'ドロマーロージア', 'FIRST', 'WIN', '呪文ロックで勝ち'],
+                ['ND', '青単ムートピア', '赤青ブランド', 'SECOND', 'WIN', 'トリガースパークから返し'],
+                ['AD', '白単メタリカ', '赤緑モルトNEXT', 'FIRST', 'WIN', 'メタクリ並べて遅延勝ち'],
+                ['AD', '白単メタリカ', '赤白バイク', 'FIRST', 'WIN', 'ブロッカー並べて耐え切り'],
+                ['AD', '白単メタリカ', '青白サザン', 'SECOND', 'LOSE', 'リソース勝負で負け'],
+                ['AD', '赤白バイク', '赤緑モルトNEXT', 'FIRST', 'WIN', 'メンデル外しに付け込んで勝ち'],
+                ['AD', '赤白バイク', '赤白バイク', 'FIRST', 'WIN', 'ミラー先攻押し切り'],
+                ['AD', '黒単デスザーク', 'ドロマーロージア', 'SECOND', 'LOSE', 'トップデックで返された']
             ];
 
             const now = Date.now();
             const existingIds = new Set(records.map(r => r.id));
+            const friendName = state.playerName === '友達' ? '友達B' : '友達';
+            if (!roomPlayers.includes(state.playerName)) roomPlayers.push(state.playerName);
+            if (!roomPlayers.includes(friendName)) roomPlayers.push(friendName);
+
             const toAdd = [];
             raw.forEach((m, idx) => {
-                const id = `sample_v4_${idx + 1}`;
+                const id = `sample_v6_${idx + 1}`;
                 if (!existingIds.has(id)) {
                     toAdd.push({
                         id,
                         date: new Date(now - idx * 14 * 60000).toISOString(),
-                        format: m[0], myDeck: m[1], oppDeck: m[2], turn: m[3], result: m[4], memo: m[5]
+                        player: idx % 3 === 0 ? friendName : state.playerName,
+                        format: m[0],
+                        myDeck: m[1],
+                        oppDeck: m[2],
+                        turn: m[3],
+                        result: m[4],
+                        memo: m[5]
                     });
                 }
             });
 
             records = toAdd.concat(records);
             if (!state.myDeck && myDecks.length > 0) state.myDeck = myDecks[0].name;
-            saveData();
+            saveLocalOnly();
             renderAll();
-            showToast('30戦分のサンプルデータを読み込みました');
+            await syncDecksToCloud();
+            await batchWriteMatchesToCloud(toAdd);
+            showToast('30戦分のサンプルデータを読み込みました（自分＋友達）');
         }
 
         function exportCSV() {
             if (records.length === 0) return showToast('出力するデータがありません', true);
-            const header = ['日時', 'フォーマット', '自分のデッキ', '相手のデッキ', '手番', '勝敗', 'メモ'];
+            const header = ['日時', '記録者', 'フォーマット', '自分のデッキ', '相手のデッキ', '手番', '勝敗', 'メモ'];
             const rows = records.map(r => [
-                r.date, r.format,
+                r.date,
+                `"${String(getRecordPlayer(r)).replace(/"/g, '""')}"`,
+                r.format,
                 `"${String(r.myDeck || '').replace(/"/g, '""')}"`,
                 `"${String(r.oppDeck || '').replace(/"/g, '""')}"`,
-                r.turn === 'FIRST' ? '先攻' : '後攻', r.result,
+                r.turn === 'FIRST' ? '先攻' : '後攻',
+                r.result,
                 `"${String(r.memo || '').replace(/"/g, '""')}"`
             ].join(','));
             downloadFile('\uFEFF' + [header.join(','), ...rows].join('\n'), `duepre_records_${getTodayFileStr()}.csv`, 'text/csv;charset=utf-8;');
@@ -3045,7 +3636,14 @@
         }
 
         function exportJSON() {
-            const payload = JSON.stringify({ version: 4, exportedAt: new Date().toISOString(), myDecks, oppDecks, records }, null, 2);
+            const payload = JSON.stringify({
+                version: 6,
+                exportedAt: new Date().toISOString(),
+                players: roomPlayers,
+                myDecks,
+                oppDecks,
+                records
+            }, null, 2);
             downloadFile(payload, `duepre_backup_${getTodayFileStr()}.json`, 'application/json');
             showToast('JSONバックアップを出力しました');
         }
@@ -3053,97 +3651,190 @@
         function importJSON(file) {
             if (!file) return;
             const reader = new FileReader();
-            reader.onload = ev => {
+            reader.onload = async ev => {
                 try {
                     const parsed = JSON.parse(ev.target.result);
-                    if (Array.isArray(parsed)) records = parsed;
-                    else if (parsed && Array.isArray(parsed.records)) {
-                        records = parsed.records;
+                    let importedRecords = [];
+                    if (Array.isArray(parsed)) {
+                        importedRecords = parsed;
+                    } else if (parsed && Array.isArray(parsed.records)) {
+                        importedRecords = parsed.records;
                         if (Array.isArray(parsed.myDecks)) myDecks = parsed.myDecks;
                         if (Array.isArray(parsed.oppDecks)) oppDecks = parsed.oppDecks;
-                    } else throw new Error('Invalid');
-                    saveData();
+                        if (Array.isArray(parsed.players)) roomPlayers = parsed.players;
+                    } else {
+                        throw new Error('Invalid JSON');
+                    }
+
+                    const existingIds = new Set(records.map(r => r.id));
+                    const newlyAdded = [];
+                    importedRecords.forEach((r, idx) => {
+                        const id = r.id || `imp_${Date.now()}_${idx}`;
+                        if (!existingIds.has(id)) {
+                            const normalized = { ...r, id };
+                            records.push(normalized);
+                            newlyAdded.push(normalized);
+                            existingIds.add(id);
+                        }
+                    });
+                    records.sort((a, b) => new Date(b.date || 0) - new Date(a.date || 0));
+                    saveLocalOnly();
                     renderAll();
-                    showToast('JSONデータを復元しました');
+                    await syncDecksToCloud();
+                    await batchWriteMatchesToCloud(newlyAdded);
+                    showToast(`${newlyAdded.length}件のデータを復元しました`);
                 } catch (e) {
-                    showToast('JSONの読み込みに失敗しました', true);
+                    showToast('JSONファイルの読み込みに失敗しました', true);
                 }
             };
             reader.readAsText(file);
         }
 
+        // =========================================
+        // 12. Navigation & Render All
+        // =========================================
+        function switchTab(tabName) {
+            state.activeTab = tabName;
+            document.querySelectorAll('.view-section').forEach(sec => {
+                sec.classList.toggle('active', sec.id === `view-${tabName}`);
+            });
+            document.querySelectorAll('.pc-nav-btn, .sp-nav-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.tab === tabName);
+            });
+            renderAll();
+        }
+
         function renderAll() {
             renderRecordView();
-            renderStatsView();
-            renderDecksView();
-            renderHistoryView();
+            if (state.activeTab === 'stats') renderStatsView();
+            if (state.activeTab === 'decks') renderDeckManager();
+            if (state.activeTab === 'history') renderHistoryView();
         }
 
         // =========================================
-        // 13. Initialization & Event Listeners
+        // 13. Event Wiring & Initialization
         // =========================================
-        window.addEventListener('DOMContentLoaded', () => {
-            initPasscodeLock();
-            setupDynamicManifest();
-            loadLocalData();
-            if (!state.myDeck && myDecks.length > 0) state.myDeck = myDecks[0].name;
-            document.getElementById('display-sync-code').textContent = state.syncCode;
-
-            // Nav tabs
+        function bindEvents() {
+            // Navigation tabs
             document.querySelectorAll('.pc-nav-btn, .sp-nav-btn').forEach(btn => {
-                btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
+                btn.addEventListener('click', () => switchTab(btn.dataset.tab));
             });
+
             document.getElementById('btn-jump-history').addEventListener('click', () => switchTab('history'));
             document.getElementById('header-sample-btn').addEventListener('click', loadSampleData);
+
+            // Modal close buttons & backdrop clicks
+            document.querySelectorAll('[data-close-modal]').forEach(btn => {
+                btn.addEventListener('click', () => closeModal(btn.dataset.closeModal));
+            });
+            document.querySelectorAll('.modal-backdrop').forEach(backdrop => {
+                backdrop.addEventListener('click', e => {
+                    if (e.target === backdrop) backdrop.classList.remove('open');
+                });
+            });
 
             // Header modals
             document.getElementById('btn-open-sync').addEventListener('click', () => {
                 document.getElementById('display-sync-code').textContent = state.syncCode;
+                const sp = document.getElementById('sync-player-info');
+                if (sp) sp.textContent = state.playerName;
                 openModal('modal-sync');
             });
             document.getElementById('btn-open-pwa').addEventListener('click', () => openModal('modal-pwa'));
 
+            // Player Name Modal actions
+            document.getElementById('btn-open-player').addEventListener('click', openPlayerModal);
+            document.getElementById('btn-stats-change-player').addEventListener('click', openPlayerModal);
+            document.getElementById('btn-sync-edit-player').addEventListener('click', () => {
+                closeModal('modal-sync');
+                openPlayerModal();
+            });
+            document.getElementById('form-set-player').addEventListener('submit', e => {
+                e.preventDefault();
+                const inp = document.getElementById('input-player-name');
+                if (setCurrentPlayerName(inp.value, true)) {
+                    closeModal('modal-player');
+                    showToast(`記録者を「${state.playerName}」に設定しました`);
+                }
+            });
+            document.getElementById('btn-claim-unassigned').addEventListener('click', async () => {
+                const targets = records.filter(r => getRecordPlayer(r) === '未設定');
+                if (targets.length === 0) return;
+                targets.forEach(r => { r.player = state.playerName; });
+                if (!roomPlayers.includes(state.playerName)) roomPlayers.push(state.playerName);
+                saveLocalOnly();
+                renderAll();
+                await syncDecksToCloud();
+                await batchWriteMatchesToCloud(targets);
+                closeModal('modal-player');
+                showToast(`${targets.length}件の過去データを「${state.playerName}」に紐づけました`);
+            });
+
             // Sync Modal actions
-            document.getElementById('btn-copy-sync-code').addEventListener('click', () => copyTextFallback(state.syncCode));
+            document.getElementById('btn-copy-sync-code').addEventListener('click', () => {
+                const ok = copyTextFallback(state.syncCode);
+                showToast(ok ? `同期コード「${state.syncCode}」をコピーしました` : 'コピーに失敗しました', !ok);
+            });
+
+            document.getElementById('btn-copy-sync-link').addEventListener('click', () => {
+                const baseUrl = window.location.href.split('?')[0].split('#')[0];
+                const shareUrl = `${baseUrl}?room=${encodeURIComponent(state.syncCode)}`;
+                const ok = copyTextFallback(shareUrl);
+                showToast(ok ? '共有リンクをコピーしました！スマホや友達に送れます' : 'コピーに失敗しました', !ok);
+            });
+
             document.getElementById('form-connect-sync').addEventListener('submit', e => {
                 e.preventDefault();
                 const inp = document.getElementById('input-sync-code');
-                const code = inp.value.trim().toUpperCase();
-                if (!/^[A-Z0-9-]{4,24}$/.test(code)) {
-                    return showToast('英数字とハイフン(4〜24文字)で入力してください', true);
+                const nextCode = sanitizeSyncCode(inp.value);
+                if (!nextCode || nextCode.length < 4) {
+                    return showToast('有効な同期コード（4文字以上の英数字）を入力してください', true);
                 }
+                state.syncCode = nextCode;
+                safeStorage.setItem(SYNC_CODE_KEY, nextCode);
+                document.getElementById('display-sync-code').textContent = nextCode;
                 inp.value = '';
-                connectSyncRoom(code);
-                showToast(`同期コード ${code} に接続しました`);
-            });
-            document.getElementById('btn-new-sync-code').addEventListener('click', () => {
-                const newCode = generateSyncCode();
-                connectSyncRoom(newCode);
-                showToast(`新しい同期コード ${newCode} を発行しました`);
-            });
-            document.getElementById('btn-google-login').addEventListener('click', async () => {
-                if (!auth) return showToast('現在ローカルモードのため利用できません', true);
-                try {
-                    const provider = new GoogleAuthProvider();
-                    await signInWithPopup(auth, provider);
-                    showToast('Googleアカウントでログインしました');
-                } catch (e) {
-                    showToast('この環境では同期コードでの共有をご利用ください', true);
-                }
+                attachRoomListeners(nextCode);
+                showToast(`ルーム「${nextCode}」に接続しました`);
             });
 
-            // Tab 1 controls
+            document.getElementById('btn-upload-local-to-room').addEventListener('click', async () => {
+                if (!db || !currentUser) return showToast('クラウドに接続できていません', true);
+                await syncDecksToCloud();
+                await batchWriteMatchesToCloud(records);
+                showToast(`ローカルデータ（${records.length}戦）をルームに同期しました`);
+            });
+
+            document.getElementById('btn-new-sync-code').addEventListener('click', () => {
+                openConfirmModal(
+                    '新しい同期コードを発行',
+                    '新しい空のルームコードを発行して切り替えますか？（元のコードのルームデータは消えません）',
+                    () => {
+                        const fresh = generateSyncCode();
+                        state.syncCode = fresh;
+                        safeStorage.setItem(SYNC_CODE_KEY, fresh);
+                        document.getElementById('display-sync-code').textContent = fresh;
+                        records = [];
+                        saveLocalOnly();
+                        attachRoomListeners(fresh);
+                        renderAll();
+                        showToast(`新しいルーム「${fresh}」を作成しました`);
+                    }
+                );
+            });
+
+            // Tab 1 Record controls
             document.getElementById('btn-fmt-ND').addEventListener('click', () => { state.format = 'ND'; renderRecordView(); });
             document.getElementById('btn-fmt-AD').addEventListener('click', () => { state.format = 'AD'; renderRecordView(); });
-            document.getElementById('opp-sort-freq').addEventListener('click', () => { state.oppSortMode = 'freq'; renderRecordView(); });
-            document.getElementById('opp-sort-reg').addEventListener('click', () => { state.oppSortMode = 'reg'; renderRecordView(); });
             document.getElementById('btn-turn-FIRST').addEventListener('click', () => { state.turn = 'FIRST'; renderRecordView(); });
             document.getElementById('btn-turn-SECOND').addEventListener('click', () => { state.turn = 'SECOND'; renderRecordView(); });
             document.getElementById('btn-res-WIN').addEventListener('click', () => { state.result = 'WIN'; renderRecordView(); });
             document.getElementById('btn-res-LOSE').addEventListener('click', () => { state.result = 'LOSE'; renderRecordView(); });
+            document.getElementById('opp-sort-freq').addEventListener('click', () => { state.oppSortMode = 'freq'; renderRecordView(); });
+            document.getElementById('opp-sort-reg').addEventListener('click', () => { state.oppSortMode = 'reg'; renderRecordView(); });
             document.getElementById('btn-save-record').addEventListener('click', handleSaveRecord);
 
-            // Tab 2 controls
+            // Tab 2 Stats filters & sorting
             document.getElementById('stats-filter-format').addEventListener('change', renderStatsView);
             document.getElementById('stats-filter-mydeck').addEventListener('change', renderStatsView);
             document.getElementById('stats-filter-period').addEventListener('change', renderStatsView);
@@ -3153,90 +3844,80 @@
             });
             document.querySelectorAll('.data-table th[data-sort]').forEach(th => {
                 th.addEventListener('click', () => {
-                    const key = th.getAttribute('data-sort');
-                    if (state.tableSortKey === key) state.tableSortDir = state.tableSortDir === 'desc' ? 'asc' : 'desc';
-                    else { state.tableSortKey = key; state.tableSortDir = key === 'opp' ? 'asc' : 'desc'; }
+                    const key = th.dataset.sort;
+                    if (state.tableSortKey === key) {
+                        state.tableSortDir = state.tableSortDir === 'desc' ? 'asc' : 'desc';
+                    } else {
+                        state.tableSortKey = key;
+                        state.tableSortDir = key === 'opp' ? 'asc' : 'desc';
+                    }
                     renderStatsView();
                 });
             });
 
-            // Tab 3 controls
-            document.getElementById('subtab-my').addEventListener('click', () => { state.deckSubTab = 'my'; renderDecksView(); });
-            document.getElementById('subtab-opp').addEventListener('click', () => { state.deckSubTab = 'opp'; renderDecksView(); });
+            // Tab 3 Deck Manager controls
+            document.getElementById('subtab-my').addEventListener('click', () => { state.deckSubTab = 'my'; renderDeckManager(); });
+            document.getElementById('subtab-opp').addEventListener('click', () => { state.deckSubTab = 'opp'; renderDeckManager(); });
+
             document.getElementById('form-add-my-deck').addEventListener('submit', e => {
                 e.preventDefault();
                 const inp = document.getElementById('input-manage-my-deck');
-                if (addDeck('my', inp.value, false)) { inp.value = ''; renderDecksView(); showToast('自分のデッキを追加しました'); }
+                if (addDeck('my', inp.value, false)) inp.value = '';
             });
             document.getElementById('form-add-opp-deck').addEventListener('submit', e => {
                 e.preventDefault();
                 const inp = document.getElementById('input-manage-opp-deck');
-                if (addDeck('opp', inp.value, false)) { inp.value = ''; renderDecksView(); showToast('相手のデッキを追加しました'); }
+                if (addDeck('opp', inp.value, false)) inp.value = '';
             });
 
-            // Tab 4 controls
-            document.getElementById('history-search').addEventListener('input', renderHistoryView);
-            document.getElementById('history-filter-format').addEventListener('change', renderHistoryView);
-            document.getElementById('btn-load-sample').addEventListener('click', loadSampleData);
-            document.getElementById('btn-export-csv').addEventListener('click', exportCSV);
-            document.getElementById('btn-export-json').addEventListener('click', exportJSON);
-            document.getElementById('input-import-json').addEventListener('change', e => {
-                importJSON(e.target.files[0]);
-                e.target.value = '';
-            });
-            document.getElementById('btn-reset-auth').addEventListener('click', () => {
-                safeStorage.removeItem(AUTH_STORAGE_KEY);
-                showPasscodeOverlay();
-            });
-            document.getElementById('btn-clear-all').addEventListener('click', () => {
-                showConfirm('全データの消去', 'すべての対戦記録と登録済みデッキを消去します。この操作は取り消せません。', () => {
-                    records = []; myDecks = []; oppDecks = [];
-                    state.myDeck = null; state.oppDeck = null; state.turn = null; state.result = null;
-                    saveData();
-                    renderAll();
-                    showToast('すべてのデータを消去しました');
-                });
-            });
-
-            // Common Modals
-            document.querySelectorAll('[data-close-modal]').forEach(btn => {
-                btn.addEventListener('click', () => closeModal(btn.getAttribute('data-close-modal')));
-            });
+            // Add Deck Modal submit
             document.getElementById('form-modal-add-deck').addEventListener('submit', e => {
                 e.preventDefault();
                 const inp = document.getElementById('input-modal-add-deck');
                 if (addDeck(state.addModalTarget, inp.value, true)) {
+                    inp.value = '';
                     closeModal('modal-add-deck');
-                    renderRecordView();
-                    showToast('デッキを追加して選択しました');
                 }
             });
-            document.getElementById('form-modal-edit-deck').addEventListener('submit', e => {
+
+            // Edit Deck Modal submit
+            document.getElementById('form-modal-edit-deck').addEventListener('submit', async e => {
                 e.preventDefault();
-                if (!state.editModalTarget) return;
+                const info = state.editModalTarget;
+                if (!info) return;
                 const newName = document.getElementById('input-modal-edit-deck').value.trim();
                 if (!newName) return;
-                const sync = document.getElementById('chk-edit-sync').checked;
-                const { type, id } = state.editModalTarget;
-                const list = type === 'my' ? myDecks : oppDecks;
-                const deck = list.find(d => d.id === id);
-                if (deck) {
-                    const oldName = deck.name;
-                    deck.name = newName;
-                    if (sync && oldName !== newName) {
-                        records.forEach(r => {
-                            if (type === 'my' && r.myDeck === oldName) r.myDeck = newName;
-                            if (type === 'opp' && r.oppDeck === oldName) r.oppDeck = newName;
-                        });
-                    }
-                    if (type === 'my' && state.myDeck === oldName) state.myDeck = newName;
-                    if (type === 'opp' && state.oppDeck === oldName) state.oppDeck = newName;
-                    saveData();
-                    renderAll();
-                    showToast('デッキ名を更新しました');
+
+                const list = info.type === 'my' ? myDecks : oppDecks;
+                const target = list.find(d => d.id === info.deckId);
+                if (!target) return;
+
+                target.name = newName;
+                if (info.type === 'my' && state.myDeck === info.oldName) state.myDeck = newName;
+                if (info.type === 'opp' && state.oppDeck === info.oldName) state.oppDeck = newName;
+
+                const updatedMatches = [];
+                if (document.getElementById('chk-edit-sync').checked && newName !== info.oldName) {
+                    records.forEach(r => {
+                        if (info.type === 'my' && r.myDeck === info.oldName) {
+                            r.myDeck = newName;
+                            updatedMatches.push(r);
+                        } else if (info.type === 'opp' && r.oppDeck === info.oldName) {
+                            r.oppDeck = newName;
+                            updatedMatches.push(r);
+                        }
+                    });
                 }
+
+                saveLocalOnly();
+                renderAll();
                 closeModal('modal-edit-deck');
+                await syncDecksToCloud();
+                if (updatedMatches.length > 0) await batchWriteMatchesToCloud(updatedMatches);
+                showToast(`デッキ名を「${newName}」に変更しました`);
             });
+
+            // Confirm Modal OK
             document.getElementById('btn-modal-confirm-ok').addEventListener('click', () => {
                 const fn = state.confirmAction;
                 state.confirmAction = null;
@@ -3244,9 +3925,59 @@
                 if (typeof fn === 'function') fn();
             });
 
+            // Tab 4 History & Data controls
+            document.getElementById('history-search').addEventListener('input', renderHistoryView);
+            document.getElementById('history-filter-format').addEventListener('change', renderHistoryView);
+            document.getElementById('btn-load-sample').addEventListener('click', loadSampleData);
+            document.getElementById('btn-export-csv').addEventListener('click', exportCSV);
+            document.getElementById('btn-export-json').addEventListener('click', exportJSON);
+            document.getElementById('input-import-json').addEventListener('change', e => {
+                if (e.target.files && e.target.files[0]) {
+                    importJSON(e.target.files[0]);
+                    e.target.value = '';
+                }
+            });
+            document.getElementById('btn-reset-auth').addEventListener('click', () => {
+                lockApp();
+                showToast('ロック画面に戻りました');
+            });
+            document.getElementById('btn-clear-all').addEventListener('click', () => {
+                openConfirmModal(
+                    '全データを削除',
+                    '現在のルームの対戦記録とデッキリストをすべて削除します。よろしいですか？',
+                    async () => {
+                        const oldIds = records.map(r => r.id);
+                        records = [];
+                        myDecks = [];
+                        oppDecks = [];
+                        roomPlayers = [state.playerName];
+                        state.myDeck = null;
+                        state.oppDeck = null;
+                        saveLocalOnly();
+                        renderAll();
+                        await syncDecksToCloud();
+                        await batchDeleteMatchesFromCloud(oldIds);
+                        showToast('全データを削除しました');
+                    }
+                );
+            });
+        }
+
+        function initApp() {
+            setupDynamicManifest();
+            setupPasscodeLock();
+            loadLocalData();
+            if (!state.myDeck && myDecks.length > 0) state.myDeck = myDecks[0].name;
+            bindEvents();
             renderAll();
             initFirebase();
-        });
+        }
+
+        if (document.readyState === 'loading') {
+            window.addEventListener('DOMContentLoaded', initApp);
+        } else {
+            initApp();
+        }
     </script>
 </body>
 </html>
